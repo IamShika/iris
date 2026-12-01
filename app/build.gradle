@@ -1,0 +1,74 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdk 33
+    compileOptions.encoding = 'UTF-8'
+    buildToolsVersion '33.0.2'
+
+    defaultConfig {
+        applicationId "net.sourceforge.opencamera"
+        minSdkVersion 21
+        targetSdkVersion 29
+        versionCode 63
+        versionName "1.44wip"
+
+        renderscriptTargetApi 21
+        //renderscriptSupportModeEnabled true // don't use support library as it bloats the APK
+
+        testApplicationId "net.sourceforge.opencamera.test"
+        testInstrumentationRunner "android.test.InstrumentationTestRunner"
+
+        vectorDrawables.useSupportLibrary = false
+    }
+
+    signingConfigs {
+        release {
+            // The keystore is committed so every build (CI or local) produces the same
+            // signature, which is required for in-place app updates on Android.
+            def props_file = rootProject.file("keystore/keystore.properties")
+            if (props_file.exists()) {
+                def props = new Properties()
+                props_file.withInputStream { props.load(it) }
+                storeFile rootProject.file(props['storeFile'])
+                storePassword props['storePassword']
+                keyAlias props['keyAlias']
+                keyPassword props['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+            signingConfig signingConfigs.release
+        }
+        debug {
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    packagingOptions {
+        resources.excludes += ['META-INF/*.kotlin_module']
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.9.0'
+    implementation 'androidx.camera:camera-core:1.2.3'
+    implementation 'androidx.camera:camera-camera2:1.2.3'
+    implementation 'androidx.camera:camera-lifecycle:1.2.3'
+    implementation 'androidx.lifecycle:lifecycle-process:2.6.2'
+    implementation 'androidx.annotation:annotation:1.5.0'
+    testImplementation 'junit:junit:4.13.2'
+}

@@ -1,0 +1,50 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+
+      # The 2018-era RenderScript compiler (llvm-rs-cc) links against ncurses 5,
+      # which Ubuntu 24.04 runners no longer ship.
+      - name: RenderScript compiler compatibility
+        run: |
+          sudo ln -sf /lib/x86_64-linux-gnu/libncursesw.so.6 /usr/lib/x86_64-linux-gnu/libncurses.so.5 || true
+          sudo ln -sf /lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5 || true
+
+      - name: Build debug and signed release APKs
+        run: ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace
+
+      - name: Show signatures
+        run: |
+          for f in $(find app/build/outputs/apk -name '*.apk'); do
+            echo "== $f"; $ANDROID_HOME/build-tools/33.0.2/apksigner verify --print-certs "$f" | head -4 || true
+          done
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: iris-apk
+          path: app/build/outputs/apk/**/*.apk
+          retention-days: 30
