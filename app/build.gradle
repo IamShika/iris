@@ -6,7 +6,7 @@ android {
     buildToolsVersion '33.0.2'
 
     defaultConfig {
-        applicationId "net.sourceforge.opencamera"
+        applicationId "com.iamshika.iris"
         minSdkVersion 21
         targetSdkVersion 29
         versionCode 63
@@ -15,7 +15,7 @@ android {
         renderscriptTargetApi 21
         //renderscriptSupportModeEnabled true // don't use support library as it bloats the APK
 
-        testApplicationId "net.sourceforge.opencamera.test"
+        testApplicationId "com.iamshika.iris.test"
         testInstrumentationRunner "android.test.InstrumentationTestRunner"
 
         vectorDrawables.useSupportLibrary = false
