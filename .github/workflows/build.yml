@@ -18,20 +18,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # The runner image ships the Android SDK; android-actions/setup-android
+      # is not used because it tries to install the retired "tools" package.
       - name: Install SDK packages
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | tail -1)"
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
       # The 2018-era RenderScript compiler (llvm-rs-cc) links against ncurses 5,
       # which Ubuntu 24.04 runners no longer ship.
       - name: RenderScript compiler compatibility
         run: |
-          sudo ln -sf /lib/x86_64-linux-gnu/libncursesw.so.6 /usr/lib/x86_64-linux-gnu/libncurses.so.5 || true
-          sudo ln -sf /lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5 || true
+          sudo ln -sf "$(ls /lib/x86_64-linux-gnu/libncursesw.so.6* | head -1)" /usr/lib/x86_64-linux-gnu/libncurses.so.5
+          sudo ln -sf "$(ls /lib/x86_64-linux-gnu/libtinfo.so.6* | head -1)" /usr/lib/x86_64-linux-gnu/libtinfo.so.5
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          BIN="$SDK_ROOT/build-tools/33.0.2/llvm-rs-cc.bin"
+          [ -x "$BIN" ] || BIN="$SDK_ROOT/build-tools/33.0.2/llvm-rs-cc"
+          echo "checking $BIN"
+          ldd "$BIN" | grep "not found" && exit 1 || echo "all libraries resolved"
 
       - name: Build debug and signed release APKs
         run: ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace
@@ -39,7 +46,8 @@ jobs:
       - name: Show signatures
         run: |
           for f in $(find app/build/outputs/apk -name '*.apk'); do
-            echo "== $f"; $ANDROID_HOME/build-tools/33.0.2/apksigner verify --print-certs "$f" | head -4 || true
+            echo "== $f"
+            "$ANDROID_HOME/build-tools/33.0.2/apksigner" verify --print-certs "$f" | head -4 || true
           done
 
       - name: Upload APKs
