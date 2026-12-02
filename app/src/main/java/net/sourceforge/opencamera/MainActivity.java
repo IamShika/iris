@@ -1154,6 +1154,24 @@ public class MainActivity extends Activity implements AudioListener.AudioListene
 		}
     }
 
+    /** Mode rail: PHOTO, VIDEO, CINEMA. CINEMA is video with the exposure desk open. */
+    public void clickedIrisMode(View view) {
+		if( MyDebug.LOG )
+			Log.d(TAG, "clickedIrisMode");
+		if( preview == null )
+			return;
+		int mode_id = view.getId();
+		boolean want_video = mode_id != R.id.iris_mode_photo;
+		if( preview.isVideo() != want_video ) {
+			View switchVideoButton = findViewById(R.id.switch_video);
+			switchVideoButton.performClick();
+		}
+		mainUI.setIrisMode(mode_id);
+		if( mode_id == R.id.iris_mode_cinema && !mainUI.isExposureUIOpen() ) {
+			mainUI.toggleExposureUI();
+		}
+    }
+
     public void clickedExposure(View view) {
 		if( MyDebug.LOG )
 			Log.d(TAG, "clickedExposure");

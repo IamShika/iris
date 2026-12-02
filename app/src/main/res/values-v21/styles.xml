@@ -26,6 +26,10 @@
         <item name="android:backgroundTint">#00000000</item> <!-- IRIS: no Material grey tint; our plates carry their own colour -->
     </style>
 
+    <style name="IrisModeItem" parent="IrisModeLabel">
+        <item name="android:letterSpacing">0.1</item>
+    </style>
+
     <style name="IrisDialogTheme" parent="android:Theme.Material.Dialog.Alert">
         <item name="android:windowBackground">@color/iris_surface</item>
         <item name="android:colorAccent">@color/iris_accent</item>

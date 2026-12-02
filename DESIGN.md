@@ -47,10 +47,15 @@ Mechanical, short, and only on state change: 120 ms decelerate for press, 180 ms
 
 ## Layout
 
-- Viewfinder is the ground; controls live in the corners and the bottom edge, inside the safe area, and never overlap the shutter column.
-- The capture column is centred on the short edge: shutter, mode switch below, camera flip above.
-- Top-right stack: settings, popup (flash), exposure lock, exposure, gallery. Top-left is reserved for scene information.
-- Every touch target ≥48 dp with ≥8 dp separation; icon-only controls carry content descriptions.
+The screen is a camera body seen flat: an image plane, a machined plate along one edge, a rail down another.
+
+- **Image plane.** Full-bleed preview; no panel, card or frame is ever drawn over the middle of it.
+- **Capture plate.** A 104 dp strip of `iris_surface` along the bottom edge, separated from the image by a 1 dp `iris_hairline`. On it: gallery at the leading corner, the 96 dp shutter centred on the short edge, photo/video switch beside the shutter, camera flip at the trailing corner. Nothing else sits on the plate.
+- **Technical rail.** A column of 48 dp plates down the leading edge, top to bottom: settings, flash, exposure, exposure lock, then audio / trash / share when they are live. Each plate is a hairline square with 4 dp gaps; the rail never crosses the capture plate or the mode rail.
+- **Mode rail.** Top trailing corner, three labelled segments — PHOTO, VIDEO, CINEMA — in a hairline plate. The chosen one is filled amber in dark letters; the others are `iris_text_dim`. It is the only text on the capture screen.
+- **Zoom.** Just above the plate on the trailing edge, one 150 dp track with an amber fill and a white handle; the +/− pair sits above it when enabled. Focus distance takes the same slot on the leading side.
+- **Mirroring.** The rail and the shutter's side controls swap edges with the left/right-handed setting; the plate itself never moves.
+- Every touch target ≥48 dp with ≥8 dp separation; icon-only controls carry content descriptions. Nothing is anchored to Open Camera's old right-hand capture column, and no control floats unanchored on the image.
 
 ## Bans in this world
 

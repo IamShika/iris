@@ -10,77 +10,163 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         />
-    
+
+    <!-- The body: a machined strip along the bottom edge that the capture controls sit in. -->
+    <View
+        android:id="@+id/iris_bar"
+        android:layout_width="match_parent"
+        android:layout_height="104dp"
+        android:layout_alignParentBottom="true"
+        android:background="@color/iris_surface"
+        />
+
+    <View
+        android:id="@+id/iris_bar_rule"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_alignTop="@+id/iris_bar"
+        android:background="@color/iris_hairline"
+        />
+
     <ImageButton
         android:id="@+id/take_photo"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:padding="4dp"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:padding="2dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/take_photo"
         android:src="@drawable/take_photo_selector"
         android:onClick="clickedTakePhoto"
-        android:layout_centerVertical="true"
-		android:background="@null"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="6dp"
+        android:background="@null"
         />
 
     <ImageButton
         android:id="@+id/switch_camera"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:padding="5dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:padding="14dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/switch_to_front_camera"
         android:src="@drawable/switch_camera"
         android:onClick="clickedSwitchCamera"
-        android:layout_above="@+id/take_photo"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="24dp"
         android:background="@drawable/circle_background"
         />
 
     <ImageButton
-        android:id="@+id/pause_video"
-        android:layout_margin="3dp"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:padding="10dp"
+        android:id="@+id/gallery"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:padding="11dp"
         android:scaleType="fitCenter"
-        android:contentDescription="@string/pause_video"
-        android:src="@drawable/ic_pause_circle_outline_white_48dp"
-        android:onClick="clickedPauseVideo"
-        android:layout_above="@+id/take_photo"
-        android:background="@null"
-        android:visibility="gone"
+        android:contentDescription="@string/gallery"
+        android:src="@drawable/gallery"
+        android:onClick="clickedGallery"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="20dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/circle_background"
         />
 
     <ImageButton
         android:id="@+id/switch_video"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_margin="3dp"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:padding="7dp"
+        android:padding="11dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/switch_to_video"
         android:src="@drawable/take_video"
         android:alpha="0.75"
         android:onClick="clickedSwitchVideo"
-        android:layout_below="@+id/take_photo"
-        android:background="@null"
+        android:layout_toRightOf="@+id/take_photo"
+        android:layout_alignBottom="@+id/take_photo"
+        android:layout_marginLeft="18dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/circle_background"
+        />
+
+    <ImageButton
+        android:id="@+id/pause_video"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_margin="3dp"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/pause_video"
+        android:src="@drawable/ic_pause_circle_outline_white_48dp"
+        android:onClick="clickedPauseVideo"
+        android:layout_above="@+id/take_photo"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/circle_background"
+        android:visibility="gone"
         />
 
     <ImageButton
         android:id="@+id/take_photo_when_video_recording"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:layout_margin="3dp"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:padding="10dp"
+        android:padding="12dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/take_photo"
         android:src="@drawable/take_photo_when_video_recording"
         android:onClick="clickedTakePhotoVideoSnapshot"
-        android:layout_below="@+id/take_photo"
-        android:background="@null"
+        android:layout_toLeftOf="@+id/take_photo"
+        android:layout_alignBottom="@+id/take_photo"
+        android:layout_marginRight="18dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/circle_background"
         android:visibility="gone"
         />
+
+    <!-- Mode rail: the three shooting characters IRIS carries. -->
+    <LinearLayout
+        android:id="@+id/iris_mode_rail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="12dp"
+        android:layout_marginRight="16dp"
+        android:orientation="horizontal"
+        android:padding="2dp"
+        android:background="@drawable/iris_mode_rail_bg"
+        >
+
+        <TextView
+            android:id="@+id/iris_mode_photo"
+            style="@style/IrisModeItem"
+            android:text="@string/iris_mode_photo"
+            android:contentDescription="@string/iris_mode_photo"
+            android:onClick="clickedIrisMode"
+            />
+
+        <TextView
+            android:id="@+id/iris_mode_video"
+            style="@style/IrisModeItem"
+            android:text="@string/iris_mode_video"
+            android:contentDescription="@string/iris_mode_video"
+            android:onClick="clickedIrisMode"
+            />
+
+        <TextView
+            android:id="@+id/iris_mode_cinema"
+            style="@style/IrisModeItem"
+            android:text="@string/iris_mode_cinema"
+            android:contentDescription="@string/iris_mode_cinema"
+            android:onClick="clickedIrisMode"
+            />
+    </LinearLayout>
 
     <ZoomControls
         android:id="@+id/zoom"
@@ -95,10 +181,10 @@
         android:contentDescription="@string/zoom"
         android:layout_width="150dp"
         android:layout_height="50dp"
-        android:layout_marginLeft="10dp"
+        android:layout_alignParentRight="true"
         android:layout_marginRight="20dp"
-        android:layout_marginTop="0dp"
-        android:layout_marginBottom="0dp"
+        android:layout_above="@+id/iris_bar"
+        android:layout_marginBottom="6dp"
         />
 
     <SeekBar
@@ -111,9 +197,10 @@
         android:layout_marginTop="0dp"
         android:layout_marginBottom="0dp"
         android:visibility="gone"
+        android:layout_above="@+id/iris_bar"
         android:background="@color/seekbar_background"
         />
-    
+
     <Button
         android:id="@+id/gui_anchor"
         android:layout_width="0dp"
@@ -123,125 +210,99 @@
         android:visibility="invisible"
         />
 
-    <ImageButton
-        android:id="@+id/gallery"
-        android:layout_margin="3dp"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="8dp"
-        android:scaleType="fitCenter"
-        android:contentDescription="@string/gallery"
-        android:src="@drawable/gallery"
-        android:onClick="clickedGallery"
-        />
-
+    <!-- Technical rail: the exposure decisions, stacked down the leading edge. -->
     <ImageButton
         android:id="@+id/settings"
-        android:layout_margin="3dp"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
+        android:padding="12dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/action_settings"
         android:src="@drawable/settings"
         android:onClick="clickedSettings"
+        android:background="@drawable/iris_control_button"
         />
 
     <ImageButton
         android:id="@+id/popup"
-        android:layout_margin="3dp"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
+        android:padding="12dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/action_popup"
         android:src="@drawable/popup"
         android:onClick="clickedPopupSettings"
-        />
-    
-    <ImageButton
-        android:id="@+id/exposure_lock"
-        android:layout_margin="3dp"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
-        android:scaleType="fitCenter"
-        android:contentDescription="@string/exposure_lock"
-        android:src="@drawable/exposure_unlocked"
-        android:onClick="clickedExposureLock"
+        android:background="@drawable/iris_control_button"
         />
 
     <ImageButton
         android:id="@+id/exposure"
-        android:layout_margin="3dp"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
+        android:padding="12dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/exposure"
         android:src="@drawable/exposure"
         android:onClick="clickedExposure"
+        android:background="@drawable/iris_control_button"
         />
 
-    <!--<ImageButton
-        android:id="@+id/switch_video"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
+    <ImageButton
+        android:id="@+id/exposure_lock"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
+        android:padding="12dp"
         android:scaleType="fitCenter"
-        android:contentDescription="@string/switch_to_video"
-        android:src="@drawable/switch_video"
-        android:onClick="clickedSwitchVideo"
-        />-->
-
-    <!--<ImageButton
-        android:id="@+id/switch_camera"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
-        android:scaleType="fitCenter"
-        android:contentDescription="@string/switch_to_front_camera"
-        android:src="@drawable/switch_camera"
-        android:onClick="clickedSwitchCamera"
-        />-->
+        android:contentDescription="@string/exposure_lock"
+        android:src="@drawable/exposure_unlocked"
+        android:onClick="clickedExposureLock"
+        android:background="@drawable/iris_control_button"
+        />
 
     <ImageButton
         android:id="@+id/audio_control"
-        android:layout_margin="3dp"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
+        android:padding="12dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/audio_control_start"
         android:src="@drawable/ic_mic_white_48dp"
         android:onClick="clickedAudioControl"
+        android:background="@drawable/iris_control_button"
         android:visibility="gone"
         />
 
     <!-- should be at left-most -->
     <ImageButton
         android:id="@+id/trash"
-        android:layout_margin="3dp"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
+        android:padding="12dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/trash"
         android:src="@drawable/trash"
         android:onClick="clickedTrash"
+        android:background="@drawable/iris_control_button"
         android:visibility="gone"
         />
 
     <ImageButton
         android:id="@+id/share"
-        android:layout_margin="3dp"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:padding="10dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="4dp"
+        android:padding="12dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/share"
         android:src="@drawable/share"
         android:onClick="clickedShare"
+        android:background="@drawable/iris_control_button"
         android:visibility="gone"
         />
 
@@ -423,10 +484,8 @@
         android:id="@+id/popup_container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_toLeftOf="@+id/settings"
-        android:layout_below="@+id/settings"
         />
-    
+
     <ScrollView
         android:id="@+id/hide_container"
         android:layout_width="match_parent"
@@ -434,5 +493,5 @@
         android:background="@android:color/black"
         android:visibility="gone"
         />
-    
+
 </RelativeLayout>

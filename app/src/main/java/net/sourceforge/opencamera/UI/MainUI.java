@@ -199,194 +199,166 @@ public class MainUI {
 
 		if( !popup_container_only )
 		{
+			// IRIS capture screen. The plate runs along the bottom edge: gallery at one
+			// end, the shutter centred, the camera flip at the other. Exposure decisions
+			// stack down the leading edge as a rail, and the mode rail sits at the top
+			// trailing corner. Nothing is anchored to Open Camera's old right-hand column.
+			final int start_edge = ui_placement_right ? align_parent_left : align_parent_right;
+			final int end_edge = ui_placement_right ? align_parent_right : align_parent_left;
+			final int after_shutter = ui_placement_right ? right_of : left_of;
+			final int before_shutter = ui_placement_right ? left_of : right_of;
+
 			// we use a dummy button, so that the GUI buttons keep their positioning even if the Settings button is hidden (visibility set to View.GONE)
 			View view = main_activity.findViewById(R.id.gui_anchor);
 			RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, RelativeLayout.TRUE);
 			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
 			layoutParams.addRule(align_parent_bottom, 0);
+			layoutParams.addRule(start_edge, RelativeLayout.TRUE);
+			layoutParams.addRule(end_edge, 0);
 			layoutParams.addRule(left_of, 0);
 			layoutParams.addRule(right_of, 0);
 			view.setLayoutParams(layoutParams);
 			setViewRotation(view, ui_rotation);
-	
+
+			// technical rail: settings, flash, exposure, exposure lock, audio, trash, share
+			int [] rail_ids = { R.id.settings, R.id.popup, R.id.exposure, R.id.exposure_lock, R.id.audio_control, R.id.trash, R.id.share };
+			int rail_previous = 0;
+			for(int rail_id : rail_ids) {
+				view = main_activity.findViewById(rail_id);
+				layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
+				layoutParams.addRule(align_parent_top, rail_previous == 0 ? RelativeLayout.TRUE : 0);
+				layoutParams.addRule(align_parent_bottom, 0);
+				layoutParams.addRule(RelativeLayout.BELOW, rail_previous);
+				layoutParams.addRule(start_edge, RelativeLayout.TRUE);
+				layoutParams.addRule(end_edge, 0);
+				layoutParams.addRule(left_of, 0);
+				layoutParams.addRule(right_of, 0);
+				view.setLayoutParams(layoutParams);
+				setViewRotation(view, ui_rotation);
+				rail_previous = rail_id;
+			}
+
+			// mode rail, top trailing corner
+			view = main_activity.findViewById(R.id.iris_mode_rail);
+			if( view != null ) {
+				layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
+				layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
+				layoutParams.addRule(align_parent_bottom, 0);
+				layoutParams.addRule(end_edge, RelativeLayout.TRUE);
+				layoutParams.addRule(start_edge, 0);
+				view.setLayoutParams(layoutParams);
+				setViewRotation(view, ui_rotation);
+			}
+
+			// gallery, bottom leading corner
 			view = main_activity.findViewById(R.id.gallery);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			layoutParams.addRule(left_of, R.id.gui_anchor);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);
-	
-			view = main_activity.findViewById(R.id.settings);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			layoutParams.addRule(left_of, R.id.gallery);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);
-	
-			view = main_activity.findViewById(R.id.popup);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			layoutParams.addRule(left_of, R.id.settings);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);
-	
-			view = main_activity.findViewById(R.id.exposure_lock);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			layoutParams.addRule(left_of, R.id.popup);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);
-	
-			view = main_activity.findViewById(R.id.exposure);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			layoutParams.addRule(left_of, R.id.exposure_lock);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);
-	
-			/*view = main_activity.findViewById(R.id.switch_video);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			layoutParams.addRule(left_of, R.id.exposure);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);*/
-	
-			/*view = main_activity.findViewById(R.id.switch_camera);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, 0);
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			//layoutParams.addRule(left_of, R.id.switch_video);
-			layoutParams.addRule(left_of, R.id.exposure);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);*/
-
-			view = main_activity.findViewById(R.id.audio_control);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, 0);
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			//layoutParams.addRule(left_of, R.id.switch_camera);
-			layoutParams.addRule(left_of, R.id.exposure);
+			layoutParams.addRule(align_parent_bottom, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_top, 0);
+			layoutParams.addRule(start_edge, RelativeLayout.TRUE);
+			layoutParams.addRule(end_edge, 0);
+			layoutParams.addRule(left_of, 0);
 			layoutParams.addRule(right_of, 0);
 			view.setLayoutParams(layoutParams);
 			setViewRotation(view, ui_rotation);
 
-			view = main_activity.findViewById(R.id.trash);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			layoutParams.addRule(left_of, R.id.audio_control);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);
-	
-			view = main_activity.findViewById(R.id.share);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_top, RelativeLayout.TRUE);
-			layoutParams.addRule(align_parent_bottom, 0);
-			layoutParams.addRule(left_of, R.id.trash);
-			layoutParams.addRule(right_of, 0);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);
-
+			// shutter, centred on the bottom edge
 			view = main_activity.findViewById(R.id.take_photo);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
+			layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_bottom, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_top, 0);
 			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_right, 0);
+			layoutParams.addRule(left_of, 0);
+			layoutParams.addRule(right_of, 0);
 			view.setLayoutParams(layoutParams);
 			setViewRotation(view, ui_rotation);
 
+			// camera flip, bottom trailing corner
 			view = main_activity.findViewById(R.id.switch_camera);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_bottom, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_top, 0);
+			layoutParams.addRule(end_edge, RelativeLayout.TRUE);
+			layoutParams.addRule(start_edge, 0);
+			layoutParams.addRule(left_of, 0);
+			layoutParams.addRule(right_of, 0);
 			view.setLayoutParams(layoutParams);
 			setViewRotation(view, ui_rotation);
 
-			view = main_activity.findViewById(R.id.pause_video);
-			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, RelativeLayout.TRUE);
-			view.setLayoutParams(layoutParams);
-			setViewRotation(view, ui_rotation);
-
+			// photo/video switch, beside the shutter on the trailing side
 			view = main_activity.findViewById(R.id.switch_video);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
+			layoutParams.addRule(after_shutter, R.id.take_photo);
+			layoutParams.addRule(before_shutter, 0);
+			layoutParams.addRule(RelativeLayout.ALIGN_BOTTOM, R.id.take_photo);
 			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_right, 0);
+			layoutParams.addRule(align_parent_top, 0);
+			layoutParams.addRule(align_parent_bottom, 0);
 			view.setLayoutParams(layoutParams);
 			setViewRotation(view, ui_rotation);
 
+			// pause, above the shutter while recording
+			view = main_activity.findViewById(R.id.pause_video);
+			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
+			layoutParams.addRule(RelativeLayout.ABOVE, R.id.take_photo);
+			layoutParams.addRule(end_edge, RelativeLayout.TRUE);
+			layoutParams.addRule(start_edge, 0);
+			layoutParams.addRule(align_parent_left, 0);
+			layoutParams.addRule(align_parent_right, 0);
+			layoutParams.addRule(align_parent_top, 0);
+			layoutParams.addRule(align_parent_bottom, 0);
+			view.setLayoutParams(layoutParams);
+			setViewRotation(view, ui_rotation);
+
+			// stills while recording, on the leading side of the shutter
 			view = main_activity.findViewById(R.id.take_photo_when_video_recording);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
+			layoutParams.addRule(before_shutter, R.id.take_photo);
+			layoutParams.addRule(after_shutter, 0);
+			layoutParams.addRule(RelativeLayout.ALIGN_BOTTOM, R.id.take_photo);
 			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_right, 0);
+			layoutParams.addRule(align_parent_top, 0);
+			layoutParams.addRule(align_parent_bottom, 0);
 			view.setLayoutParams(layoutParams);
 			setViewRotation(view, ui_rotation);
 
+			// zoom lives just above the plate on the trailing edge
 			view = main_activity.findViewById(R.id.zoom);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_parent_left, 0);
-			layoutParams.addRule(align_parent_right, RelativeLayout.TRUE);
+			layoutParams.addRule(RelativeLayout.ABOVE, R.id.zoom_seekbar);
+			layoutParams.addRule(end_edge, RelativeLayout.TRUE);
+			layoutParams.addRule(start_edge, 0);
 			layoutParams.addRule(align_parent_top, 0);
-			layoutParams.addRule(align_parent_bottom, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_bottom, 0);
 			view.setLayoutParams(layoutParams);
 			view.setRotation(180.0f); // should always match the zoom_seekbar, so that zoom in and out are in the same directions
-	
+
 			view = main_activity.findViewById(R.id.zoom_seekbar);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			// if we are showing the zoom control, the align next to that; otherwise have it aligned close to the edge of screen
-			if( sharedPreferences.getBoolean(PreferenceKeys.ShowZoomControlsPreferenceKey, false) ) {
-				layoutParams.addRule(align_left, 0);
-				layoutParams.addRule(align_right, R.id.zoom);
-				layoutParams.addRule(above, R.id.zoom);
-				layoutParams.addRule(below, 0);
-				// need to clear the others, in case we turn zoom controls on/off
-				layoutParams.addRule(align_parent_left, 0);
-				layoutParams.addRule(align_parent_right, 0);
-				layoutParams.addRule(align_parent_top, 0);
-				layoutParams.addRule(align_parent_bottom, 0);
-			}
-			else {
-				layoutParams.addRule(align_parent_left, 0);
-				layoutParams.addRule(align_parent_right, RelativeLayout.TRUE);
-				layoutParams.addRule(align_parent_top, 0);
-				layoutParams.addRule(align_parent_bottom, RelativeLayout.TRUE);
-				// need to clear the others, in case we turn zoom controls on/off
-				layoutParams.addRule(align_left, 0);
-				layoutParams.addRule(align_right, 0);
-				layoutParams.addRule(above, 0);
-				layoutParams.addRule(below, 0);
-			}
+			layoutParams.addRule(RelativeLayout.ABOVE, R.id.iris_bar);
+			layoutParams.addRule(end_edge, RelativeLayout.TRUE);
+			layoutParams.addRule(start_edge, 0);
+			layoutParams.addRule(align_parent_top, 0);
+			layoutParams.addRule(align_parent_bottom, 0);
+			layoutParams.addRule(left_of, 0);
+			layoutParams.addRule(right_of, 0);
 			view.setLayoutParams(layoutParams);
 
 			view = main_activity.findViewById(R.id.focus_seekbar);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
-			layoutParams.addRule(align_left, R.id.preview);
-			layoutParams.addRule(align_right, 0);
-			layoutParams.addRule(left_of, R.id.zoom_seekbar);
+			layoutParams.addRule(RelativeLayout.ALIGN_LEFT, R.id.preview);
+			layoutParams.addRule(RelativeLayout.ABOVE, R.id.iris_bar);
+			layoutParams.addRule(left_of, 0);
 			layoutParams.addRule(right_of, 0);
 			layoutParams.addRule(align_parent_top, 0);
-			layoutParams.addRule(align_parent_bottom, RelativeLayout.TRUE);
+			layoutParams.addRule(align_parent_bottom, 0);
 			view.setLayoutParams(layoutParams);
+
+			updateIrisModeSelection();
 		}
 
 		if( !popup_container_only )
@@ -526,6 +498,7 @@ public class MainUI {
 			view.setImageResource(resource);
 			view.setTag(resource); // for testing
 		}
+		updateIrisModeSelection();
     }
 
     /** Set content description for switch camera button.
@@ -623,6 +596,12 @@ public class MainUI {
 			    View settingsButton = main_activity.findViewById(R.id.settings);
 			    View zoomControls = main_activity.findViewById(R.id.zoom);
 			    View zoomSeekBar = main_activity.findViewById(R.id.zoom_seekbar);
+			    View irisModeRail = main_activity.findViewById(R.id.iris_mode_rail);
+			    View irisBar = main_activity.findViewById(R.id.iris_bar);
+			    View irisBarRule = main_activity.findViewById(R.id.iris_bar_rule);
+			    irisModeRail.setVisibility(visibility);
+			    irisBar.setVisibility(visibility);
+			    irisBarRule.setVisibility(visibility);
 			    if( main_activity.getPreview().getCameraControllerManager().getNumberOfCameras() > 1 )
 			    	switchCameraButton.setVisibility(visibility);
 		    	switchVideoButton.setVisibility(visibility);
@@ -734,7 +713,7 @@ public class MainUI {
 		view.setContentDescription( main_activity.getResources().getString(R.string.audio_control_start) );
     }
 
-    private boolean isExposureUIOpen() {
+    public boolean isExposureUIOpen() {
 		View exposure_seek_bar = main_activity.findViewById(R.id.exposure_container);
 		int exposure_visibility = exposure_seek_bar.getVisibility();
 		View manual_exposure_seek_bar = main_activity.findViewById(R.id.manual_exposure_container);
@@ -1528,5 +1507,38 @@ public class MainUI {
 
     public PopupView getPopupView() {
 		return popup_view;
+	}
+
+	/** Which mode rail item the operator last chose. */
+	private int iris_mode_id = R.id.iris_mode_photo;
+
+	/** Set the chosen mode and mark the rail accordingly. */
+	public void setIrisMode(int mode_id) {
+		this.iris_mode_id = mode_id;
+		applyIrisModeSelection();
+	}
+
+	/** Reconcile the rail with the photo/video state of the camera. CINEMA survives
+	 *  while the camera stays in video, so starting a recording does not demote it.
+	 */
+	public void updateIrisModeSelection() {
+		int chosen = iris_mode_id;
+		if( main_activity.getPreview() != null ) {
+			if( !main_activity.getPreview().isVideo() )
+				chosen = R.id.iris_mode_photo;
+			else if( chosen != R.id.iris_mode_cinema )
+				chosen = R.id.iris_mode_video;
+		}
+		this.iris_mode_id = chosen;
+		applyIrisModeSelection();
+	}
+
+	private void applyIrisModeSelection() {
+		int [] mode_ids = { R.id.iris_mode_photo, R.id.iris_mode_video, R.id.iris_mode_cinema };
+		for(int mode_id : mode_ids) {
+			View item = main_activity.findViewById(mode_id);
+			if( item != null )
+				item.setSelected(mode_id == iris_mode_id);
+		}
 	}
 }
