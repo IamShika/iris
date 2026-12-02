@@ -125,7 +125,7 @@
 
     <ImageButton
         android:id="@+id/gallery"
-        android:layout_margin="3dp"
+        android:layout_margin="0dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="8dp"
@@ -137,7 +137,7 @@
 
     <ImageButton
         android:id="@+id/settings"
-        android:layout_margin="3dp"
+        android:layout_margin="0dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -149,7 +149,7 @@
 
     <ImageButton
         android:id="@+id/popup"
-        android:layout_margin="3dp"
+        android:layout_margin="0dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -161,7 +161,7 @@
     
     <ImageButton
         android:id="@+id/exposure_lock"
-        android:layout_margin="3dp"
+        android:layout_margin="0dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -173,7 +173,7 @@
 
     <ImageButton
         android:id="@+id/exposure"
-        android:layout_margin="3dp"
+        android:layout_margin="0dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -207,7 +207,7 @@
 
     <ImageButton
         android:id="@+id/audio_control"
-        android:layout_margin="3dp"
+        android:layout_margin="0dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -221,7 +221,7 @@
     <!-- should be at left-most -->
     <ImageButton
         android:id="@+id/trash"
-        android:layout_margin="3dp"
+        android:layout_margin="0dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -234,7 +234,7 @@
 
     <ImageButton
         android:id="@+id/share"
-        android:layout_margin="3dp"
+        android:layout_margin="0dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"

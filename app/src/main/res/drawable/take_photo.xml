@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- IRIS shutter at rest: a thin machined ring around an aperture hexagon.
+     The hexagon is the one filled shape on the capture screen, so the
+     shutter is recognisable from its silhouette alone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="100dp"
     android:height="100dp"
     android:viewportWidth="100"
     android:viewportHeight="100">
     <path
-        android:pathData="M50,5 A45,45 0 1 0 50,95 A45,45 0 1 0 50,5 Z"
+        android:pathData="M50,4 A46,46 0 1 0 50,96 A46,46 0 1 0 50,4 Z"
         android:strokeColor="@color/iris_text"
-        android:strokeWidth="3" />
+        android:strokeWidth="2" />
     <path
-        android:pathData="M50,23 A27,27 0 1 0 50,77 A27,27 0 1 0 50,23 Z"
+        android:pathData="M50,18 A32,32 0 1 0 50,82 A32,32 0 1 0 50,18 Z"
+        android:strokeColor="@color/iris_text"
+        android:strokeWidth="1"
+        android:strokeAlpha="0.28" />
+    <path
+        android:pathData="M77,50 L63.5,73.38 L36.5,73.38 L23,50 L36.5,26.62 L63.5,26.62 Z"
         android:fillColor="@color/iris_text" />
 </vector>

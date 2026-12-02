@@ -633,6 +633,14 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
     public void getMeasureSpec(int [] spec, int widthSpec, int heightSpec) {
 		if( MyDebug.LOG )
 			Log.d(TAG, "getMeasureSpec");
+		if( !this.hasAspectRatio() && camera_controller != null && preview_w > 0 && preview_h > 0 ) {
+			// IRIS: the camera is previewing at a known size but no aspect ratio was recorded (e.g. the
+			// supported preview size list was empty), so use the real preview size instead of sizing the
+			// surface to the whole display. Set the fields directly here - this runs during measure, so
+			// it must not request another layout pass.
+			this.aspect_ratio = ((double)preview_w)/(double)preview_h;
+			this.has_aspect_ratio = true;
+		}
     	if( !this.hasAspectRatio() ) {
 			if( MyDebug.LOG )
 				Log.d(TAG, "doesn't have aspect ratio");
@@ -700,6 +708,13 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
         if( camera_controller == null ) {
 			if( MyDebug.LOG )
 				Log.d(TAG, "camera not opened!");
+			// IRIS: a surface that is (re)created while no camera is open would otherwise leave the
+			// viewfinder permanently blank until the activity is restarted, so try to open the camera now.
+			if( has_surface && !app_is_paused && camera_open_state == CameraOpenState.CAMERAOPENSTATE_CLOSED ) {
+				if( MyDebug.LOG )
+					Log.d(TAG, "surface changed with no camera open - reopening camera");
+				openCamera();
+			}
             return;
         }
         

@@ -1985,14 +1985,13 @@ public class MainActivity extends Activity implements AudioListener.AudioListene
 		gallery_bitmap = null;
     }
 
-    /** Shows a thumbnail for the gallery icon.
+    /** IRIS: the gallery control is icon-only. The last-photo thumbnail that used to be drawn here
+     *  did not survive on device, so the button always shows the iris gallery glyph.
      */
     void updateGalleryIcon(Bitmap thumbnail) {
 		if( MyDebug.LOG )
 			Log.d(TAG, "updateGalleryIcon: " + thumbnail);
-    	ImageButton galleryButton = this.findViewById(R.id.gallery);
-		galleryButton.setImageBitmap(thumbnail);
-		gallery_bitmap = thumbnail;
+		updateGalleryIconToBlank();
     }
 
     /** Updates the gallery icon by searching for the most recent photo.

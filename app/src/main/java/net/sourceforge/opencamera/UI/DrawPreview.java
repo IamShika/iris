@@ -1695,6 +1695,38 @@ public class DrawPreview {
 		}
 	}
 
+	/** IRIS: corner marks around the image area, so the viewfinder reads as a monitor frame rather than as an
+	 *  untouched camera preview. Hairlines only; no graphics that compete with the image.
+	 */
+	private void drawViewfinderFrame(Canvas canvas) {
+		final float inset = 8.0f * scale + 0.5f;
+		final float leg = 16.0f * scale + 0.5f;
+		final float left = inset;
+		final float top = inset;
+		final float right = canvas.getWidth() - inset;
+		final float bottom = canvas.getHeight() - inset;
+		if( right <= left || bottom <= top )
+			return;
+		p.setStyle(Paint.Style.STROKE);
+		p.setStrokeWidth(1.5f * scale + 0.5f);
+		p.setStrokeCap(Paint.Cap.BUTT);
+		p.setColor(Color.argb(120, 243, 245, 248)); // iris_text at low alpha
+		// top-left
+		canvas.drawLine(left, top, left + leg, top, p);
+		canvas.drawLine(left, top, left, top + leg, p);
+		// top-right
+		canvas.drawLine(right, top, right - leg, top, p);
+		canvas.drawLine(right, top, right, top + leg, p);
+		// bottom-left
+		canvas.drawLine(left, bottom, left + leg, bottom, p);
+		canvas.drawLine(left, bottom, left, bottom - leg, p);
+		// bottom-right
+		canvas.drawLine(right, bottom, right - leg, bottom, p);
+		canvas.drawLine(right, bottom, right, bottom - leg, p);
+		p.setStyle(Paint.Style.FILL); // reset
+		p.setStrokeCap(Paint.Cap.ROUND);
+	}
+
 	private void doThumbnailAnimation(Canvas canvas, long time_ms) {
 		Preview preview  = main_activity.getPreview();
 		CameraController camera_controller = preview.getCameraController();
@@ -1898,6 +1930,8 @@ public class DrawPreview {
 		drawGrids(canvas);
 
 		drawCropGuides(canvas);
+
+		drawViewfinderFrame(canvas);
 
 		if( last_thumbnail != null && !last_thumbnail_is_video && camera_controller != null && ( show_last_image || ( allow_ghost_last_image && ghost_image_pref.equals("preference_ghost_image_last") ) ) ) {
 			// If changing this code, ensure that pause preview still works when:

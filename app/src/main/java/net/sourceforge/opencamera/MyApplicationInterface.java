@@ -1793,7 +1793,8 @@ public class MyApplicationInterface implements ApplicationInterface {
 		if( MyDebug.LOG )
 			Log.d(TAG, "updateThumbnail");
 		main_activity.updateGalleryIcon(thumbnail);
-		drawPreview.updateThumbnail(thumbnail, is_video, true);
+		// IRIS: no fly-to-gallery thumbnail animation - the gallery control is icon-only
+		drawPreview.updateThumbnail(thumbnail, is_video, false);
 		if( !is_video && this.getPausePreviewPref() ) {
 			drawPreview.showLastImage();
 		}

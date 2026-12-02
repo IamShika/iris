@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- IRIS shutter pressed: the aperture closes and the ring takes the signal colour. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="100dp"
     android:height="100dp"
     android:viewportWidth="100"
     android:viewportHeight="100">
     <path
-        android:pathData="M50,5 A45,45 0 1 0 50,95 A45,45 0 1 0 50,5 Z"
+        android:pathData="M50,4 A46,46 0 1 0 50,96 A46,46 0 1 0 50,4 Z"
         android:strokeColor="@color/iris_accent"
-        android:strokeWidth="4" />
+        android:strokeWidth="2.5" />
     <path
-        android:pathData="M50,26 A24,24 0 1 0 50,74 A24,24 0 1 0 50,26 Z"
+        android:pathData="M72,50 L61,69.05 L39,69.05 L28,50 L39,30.95 L61,30.95 Z"
         android:fillColor="@color/iris_accent" />
 </vector>

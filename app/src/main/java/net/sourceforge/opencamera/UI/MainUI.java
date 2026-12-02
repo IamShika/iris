@@ -1107,9 +1107,9 @@ public class MainUI {
     	final long time_s = System.currentTimeMillis();
 
     	{
-			// prevent popup being transparent
-			popup_container.setBackgroundColor(Color.BLACK);
-			popup_container.setAlpha(0.9f);
+			// IRIS: the popup is a machined plate over the image, not a black sheet
+			popup_container.setBackgroundResource(R.drawable.iris_popup_panel);
+			popup_container.setAlpha(0.98f);
 		}
 
     	if( popup_view == null ) {

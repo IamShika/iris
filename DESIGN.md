@@ -49,8 +49,9 @@ Mechanical, short, and only on state change: 120 ms decelerate for press, 180 ms
 
 - Viewfinder is the ground; controls live in the corners and the bottom edge, inside the safe area, and never overlap the shutter column.
 - The capture column is centred on the short edge: shutter, mode switch below, camera flip above.
-- Top-right stack: settings, popup (flash), exposure lock, exposure, gallery. Top-left is reserved for scene information.
-- Every touch target ≥48 dp with ≥8 dp separation; icon-only controls carry content descriptions.
+- The top-right controls share one plate that runs flush to the top and right edges: segments butt together, so they read as a single machined strip rather than five floating buttons. The gallery segment is icon-only, never a photo thumbnail.
+- The viewfinder carries four hairline corner marks at 8 dp inset: the image area reads as a monitor frame.
+- Every touch target ≥48 dp; icon-only controls carry content descriptions.
 
 ## Bans in this world
 
