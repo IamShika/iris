@@ -15,7 +15,7 @@
         android:id="@+id/take_photo"
         android:layout_width="100dp"
         android:layout_height="100dp"
-        android:padding="10dp"
+        android:padding="4dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/take_photo"
         android:src="@drawable/take_photo_selector"
@@ -39,6 +39,7 @@
 
     <ImageButton
         android:id="@+id/pause_video"
+        android:layout_margin="3dp"
         android:layout_width="70dp"
         android:layout_height="70dp"
         android:padding="10dp"
@@ -53,13 +54,14 @@
 
     <ImageButton
         android:id="@+id/switch_video"
+        android:layout_margin="3dp"
         android:layout_width="60dp"
         android:layout_height="60dp"
-        android:padding="10dp"
+        android:padding="7dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/switch_to_video"
         android:src="@drawable/take_video"
-        android:alpha="0.5"
+        android:alpha="0.75"
         android:onClick="clickedSwitchVideo"
         android:layout_below="@+id/take_photo"
         android:background="@null"
@@ -67,6 +69,7 @@
 
     <ImageButton
         android:id="@+id/take_photo_when_video_recording"
+        android:layout_margin="3dp"
         android:layout_width="70dp"
         android:layout_height="70dp"
         android:padding="10dp"
@@ -122,6 +125,7 @@
 
     <ImageButton
         android:id="@+id/gallery"
+        android:layout_margin="3dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="8dp"
@@ -133,6 +137,7 @@
 
     <ImageButton
         android:id="@+id/settings"
+        android:layout_margin="3dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -144,6 +149,7 @@
 
     <ImageButton
         android:id="@+id/popup"
+        android:layout_margin="3dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -155,6 +161,7 @@
     
     <ImageButton
         android:id="@+id/exposure_lock"
+        android:layout_margin="3dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -166,12 +173,13 @@
 
     <ImageButton
         android:id="@+id/exposure"
+        android:layout_margin="3dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
         android:scaleType="fitCenter"
         android:contentDescription="@string/exposure"
-        android:src="@drawable/ic_exposure_white_48dp"
+        android:src="@drawable/exposure"
         android:onClick="clickedExposure"
         />
 
@@ -199,6 +207,7 @@
 
     <ImageButton
         android:id="@+id/audio_control"
+        android:layout_margin="3dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -212,6 +221,7 @@
     <!-- should be at left-most -->
     <ImageButton
         android:id="@+id/trash"
+        android:layout_margin="3dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"
@@ -224,6 +234,7 @@
 
     <ImageButton
         android:id="@+id/share"
+        android:layout_margin="3dp"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:padding="10dp"

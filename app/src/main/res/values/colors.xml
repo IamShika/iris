@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="seekbar_background">#80000000</color>
+    <!-- IRIS palette: cinema hardware, near-black surfaces with one amber signal -->
+    <color name="iris_base">#0A0B0D</color>
+    <color name="iris_surface">#14171B</color>
+    <color name="iris_surface_raised">#1C2126</color>
+    <color name="iris_hairline">#2C333B</color>
+    <color name="iris_text">#F3F5F8</color>
+    <color name="iris_text_dim">#98A2AE</color>
+    <color name="iris_accent">#F2A03D</color>
+    <color name="iris_record">#E8402A</color>
+    <color name="iris_control_bg">#B314171B</color>
+
+    <color name="seekbar_background">#B314171B</color>
+    <color name="iris_launcher_background">#0E1013</color>
 </resources>

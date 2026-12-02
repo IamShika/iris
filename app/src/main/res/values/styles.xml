@@ -5,16 +5,34 @@
         by AppBaseTheme from res/values-vXX/styles.xml on newer devices.
     -->
     <style name="AppBaseTheme" parent="android:Theme.NoTitleBar.Fullscreen">
-        <!--
-            Theme customizations available in newer API levels can go in
-            res/values-vXX/styles.xml, while customizations related to
-            backward-compatibility can go here.
-        -->
+        <item name="android:windowBackground">@color/iris_base</item>
+        <item name="android:colorBackground">@color/iris_base</item>
+        <item name="android:textColorPrimary">@color/iris_text</item>
+        <item name="android:textColorSecondary">@color/iris_text_dim</item>
+        <item name="android:textColorTertiary">@color/iris_text_dim</item>
+        <item name="android:textColorHint">@color/iris_text_dim</item>
+        <item name="android:alertDialogTheme">@style/IrisDialogTheme</item>
+        <item name="android:preferenceCategoryStyle">@style/IrisPreferenceCategory</item>
     </style>
-    
+
     <!-- Application theme. -->
     <style name="AppTheme" parent="AppBaseTheme">
         <!-- All customizations that are NOT specific to a particular API-level can go here. -->
     </style>
-    
+
+    <style name="IrisDialogTheme" parent="android:Theme.Dialog">
+        <item name="android:windowBackground">@color/iris_surface</item>
+        <item name="android:textColorPrimary">@color/iris_text</item>
+        <item name="android:textColorSecondary">@color/iris_text_dim</item>
+    </style>
+
+    <!-- Settings: section headings read as machined plates, not lists -->
+    <style name="IrisPreferenceCategory">
+        <item name="android:layout">@layout/iris_preference_category</item>
+    </style>
+
+    <style name="IrisControlButton">
+        <item name="android:background">@drawable/iris_control_button</item>
+    </style>
+
 </resources>

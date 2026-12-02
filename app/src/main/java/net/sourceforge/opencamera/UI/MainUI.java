@@ -83,15 +83,16 @@ public class MainUI {
 		if( MyDebug.LOG )
 			Log.d(TAG, "setIcon: " + id);
 	    ImageButton button = main_activity.findViewById(id);
-	    button.setBackgroundColor(Color.argb(63, 63, 63, 63)); // n.b., rgb color seems to be ignored for Android 6 onwards, but still relevant for older versions
+	    // IRIS: hairline-bordered translucent plate instead of a flat grey square
+	    button.setBackgroundResource(R.drawable.iris_control_button);
 	}
 	
 	private void setSeekbarColors() {
 		if( MyDebug.LOG )
 			Log.d(TAG, "setSeekbarColors");
 		if( Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP ) {
-			ColorStateList progress_color = ColorStateList.valueOf( Color.argb(255, 240, 240, 240) );
-			ColorStateList thumb_color = ColorStateList.valueOf( Color.argb(255, 255, 255, 255) );
+			ColorStateList progress_color = ColorStateList.valueOf( Color.argb(255, 242, 160, 61) ); // iris_accent
+			ColorStateList thumb_color = ColorStateList.valueOf( Color.argb(255, 243, 245, 248) ); // iris_text
 
 			SeekBar seekBar = main_activity.findViewById(R.id.zoom_seekbar);
 			seekBar.setProgressTintList(progress_color);
