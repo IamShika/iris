@@ -24,7 +24,6 @@ Held in one or two hands at eye level, outdoors and in dim interiors, frequently
 
 ## Capabilities and Constraints
 
-- Three shooting characters in one app, chosen from the mode rail: PHOTO (stills with the full still feature set), VIDEO (moving image), CINEMA (moving image with the exposure desk open, so every exposure decision is made by hand). IRIS is those three apps' jobs in a single body, not a reskin of one of them.
 - Camera API selectable: `auto`, Camera1, Camera2, CameraX. Video falls back to Camera2 because CameraX cannot feed a `MediaRecorder` surface.
 - Manual ISO, exposure time, focus distance, Kelvin white balance, AE lock, FPS range, zoom.
 - Existing Open Camera feature set: HDR, panorama, burst/bracketing, RAW (DNG), auto-stabilise, photo/video modes, widgets, shortcuts.

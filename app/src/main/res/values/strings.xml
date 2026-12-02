@@ -253,9 +253,6 @@
     <string name="switch_to_back_camera">Switch to back camera</string>
     <string name="switch_to_video">Switch to video mode</string>
     <string name="switch_to_photo">Switch to photo mode</string>
-    <string name="iris_mode_photo">PHOTO</string>
-    <string name="iris_mode_video">VIDEO</string>
-    <string name="iris_mode_cinema">CINEMA</string>
     <string name="trash">Delete Last Picture</string>
     <string name="share">Share Photo</string>
     
