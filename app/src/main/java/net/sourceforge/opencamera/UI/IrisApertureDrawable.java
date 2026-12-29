@@ -51,12 +51,17 @@ public class IrisApertureDrawable extends Drawable {
     private ValueAnimator intro_anim;
     private ValueAnimator pulse_anim;
     private ValueAnimator record_anim;
+    private final boolean animations_enabled;
 
     public IrisApertureDrawable(Context context) {
         density = context.getResources().getDisplayMetrics().density;
         color_text = context.getResources().getColor(R.color.iris_text);
         color_accent = context.getResources().getColor(R.color.iris_accent);
         color_record = context.getResources().getColor(R.color.iris_record);
+        animations_enabled = IrisMotion.animationsEnabled(context);
+        if( !animations_enabled ) {
+            intro = 0.0f;
+        }
         paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
@@ -76,6 +81,11 @@ public class IrisApertureDrawable extends Drawable {
 
     /** Plays the one-time opening of the blades (app start). */
     public void playIntro() {
+        if( !animations_enabled ) {
+            intro = 0.0f;
+            invalidateSelf();
+            return;
+        }
         if( intro_anim != null && intro_anim.isRunning() )
             return;
         intro = 1.0f;
@@ -117,6 +127,16 @@ public class IrisApertureDrawable extends Drawable {
 
     /** Called when the finger lifts: the blades snap open with a ripple of amber. */
     public void snap() {
+        if( !animations_enabled ) {
+            pulse = 0.0f;
+            closed = 0.0f;
+            if( pulse_anim != null )
+                pulse_anim.cancel();
+            if( blade_anim != null )
+                blade_anim.cancel();
+            invalidateSelf();
+            return;
+        }
         if( pulse_anim != null )
             pulse_anim.cancel();
         pulse_anim = ValueAnimator.ofFloat(1.0f, 0.0f);
@@ -136,7 +156,7 @@ public class IrisApertureDrawable extends Drawable {
     private void animateBladesTo(float target, long duration) {
         if( blade_anim != null )
             blade_anim.cancel();
-        if( Math.abs(closed - target) < 0.001f ) {
+        if( !animations_enabled || Math.abs(closed - target) < 0.001f ) {
             closed = target;
             invalidateSelf();
             return;
@@ -156,6 +176,8 @@ public class IrisApertureDrawable extends Drawable {
 
     private void startRecordPulse() {
         stopRecordPulse();
+        if( !animations_enabled )
+            return;
         record_anim = ValueAnimator.ofFloat(0.0f, 1.0f);
         record_anim.setDuration(700L);
         record_anim.setRepeatCount(ValueAnimator.INFINITE);

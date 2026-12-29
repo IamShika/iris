@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" >
+
+    <!-- IRIS: root screen header; not a setting and not selectable -->
+    <Preference
+        android:key="preference_settings_header"
+        android:title="@string/action_settings"
+        android:layout="@layout/iris_settings_header"
+        android:selectable="false"
+        android:persistent="false"
+        />
     
     <!--<PreferenceCategory
         android:key="preference_category_camera_effects"

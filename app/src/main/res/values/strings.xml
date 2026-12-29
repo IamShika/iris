@@ -4,7 +4,7 @@
     <string name="app_name">IRIS</string> <!-- shouldn't be translated -->
     <string name="action_settings">Settings</string>
     <string name="action_popup">Popup settings</string>
-    <string name="intro_text">Touch to focus, and press the blue camera button to take photos. For more help, click Online help from Settings. Open Camera is completely free. If you like this app, please consider buying my donate app :) (see link in Settings, or Online help).\n\nPrivacy Policy: Location permission is required for geotagging, but this is disabled by default. If enabled, your location is encoded in the saved files (and it is only used for this purpose).</string>
+    <string name="intro_text">Touch to focus, then press the shutter to take a photo. Open Settings for all controls.\n\nPrivacy Policy: Location permission is required for geotagging, but this is disabled by default. If enabled, your location is encoded in the saved files (and it is only used for this purpose).</string>
     <string name="intro_ok">OK (This message won\'t show again)</string>
 
     <string name="on">On</string> <!-- whether a setting is turned on, e.g., "Auto-level: On" -->
@@ -91,7 +91,7 @@
     <string name="preference_face_detection">Face detection</string>
     <string name="preference_face_detection_summary">Use face detection instead of focus areas</string>
 
-    <string name="preference_category_camera_controls">Camera Controls</string>
+    <string name="preference_category_camera_controls">Camera controls</string>
     <string name="preference_timer">Timer</string>
     <string name="preference_timer_beep">Timer beep</string>
     <string name="preference_timer_beep_summary">Beep when timer is counting down or for repeat mode delay</string>
@@ -113,24 +113,24 @@
     <string name="preference_audio_noise_control_sensitivity_summary">Noise level sensitivity for audio (loud noise) option</string>
     <string name="preference_save_location">Save location</string>
     <string name="preference_save_location_summary">Folder to save the photo/video files in</string>
-    <string name="preference_using_saf">Use Storage Access Framework</string>
-    <string name="preference_using_saf_summary">Whether to use Android 5\'s Storage Access Framework for saving photos and videos</string>
+    <string name="preference_using_saf">Use system file picker (SAF)</string>
+    <string name="preference_using_saf_summary">Pick the save folder with the Android file picker instead of typing a folder path</string>
     <string name="preference_save_photo_prefix">Save photo prefix</string>
     <string name="preference_save_photo_prefix_summary">The prefix to use for the save filenames for photos</string>
     <string name="preference_save_video_prefix">Save video prefix</string>
     <string name="preference_save_video_prefix_summary">The prefix to use for the save filenames for videos</string>
     <string name="preference_save_zulu_time">Time format for filename</string>
     <string name="preference_show_when_locked">Show camera when locked</string>
-    <string name="preference_show_when_locked_summary">If enabled, Open Camera will still show above any lockscreen (you\'ll still have to unlock to access Settings, Gallery etc)</string>
+    <string name="preference_show_when_locked_summary">Show IRIS above the lock screen. You still need to unlock to open Settings or Gallery</string>
     <string name="preference_startup_focus">Perform auto-focus on startup</string>
     <string name="preference_startup_focus_summary">Whether to auto-focus when Open Camera is started. If you have the problem of flash turning on when starting, disable this option</string>
     <string name="preference_lock_video">Lock screen when recording video</string>
     <string name="preference_lock_video_summary">When recording video, the GUI will be locked to prevent accidentally stopping recording. Swipe the screen to unlock. Note that video recording will always stop if the app goes into background or the screen is blanked.</string>
     <string name="preference_rotate_preview">Rotate preview</string>
     <string name="preference_rotate_preview_summary">Option to rotate the preview (won\'t affect resultant photos/videos)\n%s</string>
-    <string name="preference_screen_gui">On screen GUI…</string>
+    <string name="preference_screen_gui">On-screen display…</string>
     <string name="preference_preview_size">Preview size</string>
-    <string name="preference_ui_placement">UI placement</string>
+    <string name="preference_ui_placement">Control placement</string>
     <string name="preference_immersive_mode">Immersive mode</string>
     <string name="preference_show_zoom">Show zoom</string>
     <string name="preference_show_zoom_summary">Display the current camera zoom level on screen (when zoomed in)</string>
@@ -158,18 +158,18 @@
     <string name="grid">Grid</string> <!-- short form of Show a grid -->
     <string name="preference_crop_guide">Show a crop guide</string>
     <string name="preference_crop_guide_summary">A crop guide displays a rectangle showing what the specified aspect ratio looks like - useful if you plan to crop the photo/video afterwards to a different aspect ratio. Requires WYSIWYG photo mode, or being in video mode.\n%s</string>
-    <string name="preference_show_toasts">Show \"toast\" messages</string>
-    <string name="preference_show_toasts_summary">Whether to display the popup \"toast\" messages</string>
+    <string name="preference_show_toasts">Show quick messages</string>
+    <string name="preference_show_toasts_summary">Show short pop-up messages at the bottom of the screen</string>
     <string name="preference_thumbnail_animation">Show thumbnail animation</string>
     <string name="preference_thumbnail_animation_summary">Display moving thumbnail animation when taking a photo</string>
     <string name="preference_take_photo_border">Show border when taking photo</string>
     <string name="preference_take_photo_border_summary">Display a border on the display to indicate taking a photo</string>
     <string name="preference_keep_display_on">Keep display on</string>
-    <string name="preference_keep_display_on_summary">If enabled, the screen won\'t switch off while the main Open Camera UI is active</string>
+    <string name="preference_keep_display_on_summary">Keep the screen on while the camera screen is open</string>
     <string name="preference_max_brightness">Force maximum brightness</string>
     <string name="preference_max_brightness_summary">Force screen display to be at maximum brightness, rather than device default</string>
     
-    <string name="preference_category_camera_quality">Photo and Video Settings</string>
+    <string name="preference_category_camera_quality">Photo and video</string>
     <string name="preference_screen_photo_settings">Photo settings…</string>
     <string name="preference_screen_video_settings">Video settings…</string>
     <string name="preference_screen_location_settings">Location settings…</string>
@@ -201,7 +201,7 @@
     <string name="video_quality">Video resolution</string>
     <string name="preference_force_video_4k">Force 4K UHD video (only works on some devices)</string>
     <string name="preference_force_video_4k_summary">Enable 3840x2160 resolution for video recording on back camera - this option is a hack that may allow 4K devices on 4K cameras that don\'t expose the option to 3rd party camera apps. This isn\'t guaranteed to work, please test before working.</string>
-    <string name="preference_video_stabilization">Enable video stabilization</string>
+    <string name="preference_video_stabilization">Video stabilization</string>
     <string name="preference_video_stabilization_summary">Video stabilization reduces the shaking due to the motion of the camera in both the preview and in recorded videos</string>
     <string name="preference_video_bitrate">Video bitrate (approx)</string>
     <string name="preference_video_bitrate_summary">Set the approximate bitrate of videos (higher means better quality, but takes up more disk space; may cause video recording to fail if bitrate not supported)\n%s</string>
@@ -224,20 +224,22 @@
     <string name="preference_video_flash">Flash while recording video</string>
     <string name="preference_video_flash_summary">If enabled, flash will switch on/off when recording video (can be used to tell camera is still recording at a distance)</string>
     
-    <string name="preference_category_online">Misc</string>
+    <string name="preference_category_online">App and system</string>
     <string name="preference_online_help">Online help</string>
-    <string name="preference_online_help_summary">Launch the Open Camera website in your browser</string>
+    <string name="preference_online_help_summary">Open the Open Camera help website in your browser</string>
     <string name="preference_donate">Donate to support development</string>
     <string name="preference_donate_summary">If you like this app, please consider making a donation to support development. You can do this by purchasing my "donation app" - click this option to open up the page for my donation app. Thanks!</string>
     <string name="preference_use_camera2">Use Camera2 API</string>
-    <string name="preference_use_camera2_summary">Enables extra features such as manual modes for exposure, focus, white balance, along with RAW (if supported by the device), but may not work properly on all devices (will cause a restart)</string>
+    <string name="preference_use_camera2_summary">Adds manual exposure, focus and white balance, and RAW on supported devices. May not work properly on all devices. Restart required</string>
     <string name="preference_camera_api">Camera API</string>
-    <string name="preference_camera_api_summary">Which Android camera API to use. CameraX covers photo and preview only; video recording automatically uses the Camera2 backend (restart required)</string>
+    <string name="preference_camera_api_summary">Which Android camera API to use. CameraX covers photo and preview only; video always uses Camera2. Restart required</string>
     <string name="preference_about">About</string>
     <string name="preference_about_summary">App and debug information</string>
     <string name="preference_reset">Reset settings</string>
-    <string name="preference_reset_summary">Reset all Open Camera settings to default</string>
-    <string name="preference_reset_question">Are you sure you want to reset all Open Camera settings to default?</string>
+    <string name="preference_reset_summary">Reset all settings to their default values</string>
+    <string name="preference_reset_question">Reset all settings to their default values? This cannot be undone.</string>
+    <string name="reset_settings_confirm">Reset</string>
+    <string name="cancel">Cancel</string>
 
     <string name="about_available">Available</string>
     <string name="about_not_available">Not available</string>

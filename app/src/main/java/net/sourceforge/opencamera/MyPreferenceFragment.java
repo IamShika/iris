@@ -21,6 +21,7 @@ import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.Point;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -41,6 +42,7 @@ import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Display;
 import android.view.View;
+import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -100,9 +102,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			Log.d(TAG, "supports_auto_stabilise: " + supports_auto_stabilise);
 
 		/*if( !supports_auto_stabilise ) {
-			Preference pref = findPreference("preference_auto_stabilise");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_category_camera_effects");
-        	pg.removePreference(pref);
+			removePreference("preference_auto_stabilise", "preference_category_camera_effects");
 		}*/
 
 		//readFromBundle(bundle, "color_effects", Preview.getColorEffectPreferenceKey(), Camera.Parameters.EFFECT_NONE, "preference_category_camera_effects");
@@ -123,9 +123,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 		if( MyDebug.LOG )
 			Log.d(TAG, "has_antibanding?: " + has_antibanding);
 		if( !has_antibanding ) {
-			Preference pref = findPreference("preference_antibanding");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_category_camera_quality");
-        	pg.removePreference(pref);
+			removePreference("preference_antibanding", "preference_category_camera_quality");
 		}
 
 		final boolean supports_face_detection = bundle.getBoolean("supports_face_detection");
@@ -133,9 +131,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			Log.d(TAG, "supports_face_detection: " + supports_face_detection);
 
 		if( !supports_face_detection ) {
-			Preference pref = findPreference("preference_face_detection");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_category_camera_controls");
-        	pg.removePreference(pref);
+			removePreference("preference_face_detection", "preference_category_camera_controls");
 		}
 
 		final int preview_width = bundle.getInt("preview_width");
@@ -170,9 +166,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			lp.setKey(resolution_preference_key);
 		}
 		else {
-			Preference pref = findPreference("preference_resolution");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_photo_settings");
-        	pg.removePreference(pref);
+			removePreference("preference_resolution", "preference_screen_photo_settings");
 		}
 
 		String fps_preference_key = PreferenceKeys.getVideoFPSPreferenceKey(cameraId);
@@ -222,9 +216,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			Log.d(TAG, "supports_raw: " + supports_raw);
 
 		if( !supports_raw ) {
-			Preference pref = findPreference("preference_raw");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_photo_settings");
-        	pg.removePreference(pref);
+			removePreference("preference_raw", "preference_screen_photo_settings");
 		}
 		else {
         	ListPreference pref = (ListPreference)findPreference("preference_raw");
@@ -282,9 +274,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			Log.d(TAG, "supports_hdr: " + supports_hdr);
 
 		if( !supports_hdr ) {
-			Preference pref = findPreference("preference_hdr_save_expo");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_photo_settings");
-        	pg.removePreference(pref);
+			removePreference("preference_hdr_save_expo", "preference_screen_photo_settings");
 		}
 
 		final boolean supports_expo_bracketing = bundle.getBoolean("supports_expo_bracketing");
@@ -300,9 +290,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			Log.d(TAG, "supports_nr: " + supports_nr);
 
 		if( !supports_nr ) {
-			Preference pref = findPreference("preference_nr_save");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_photo_settings");
-        	pg.removePreference(pref);
+			removePreference("preference_nr_save", "preference_screen_photo_settings");
 		}
 
 		final boolean supports_exposure_compensation = bundle.getBoolean("supports_exposure_compensation");
@@ -342,14 +330,10 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 		}
 
 		if( !supports_expo_bracketing || max_expo_bracketing_n_images <= 3 ) {
-			Preference pref = findPreference("preference_expo_bracketing_n_images");
-			PreferenceGroup pg = (PreferenceGroup) this.findPreference("preference_screen_photo_settings");
-			pg.removePreference(pref);
+			removePreference("preference_expo_bracketing_n_images", "preference_screen_photo_settings");
 		}
 		if( !supports_expo_bracketing ) {
-			Preference pref = findPreference("preference_expo_bracketing_stops");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_photo_settings");
-        	pg.removePreference(pref);
+			removePreference("preference_expo_bracketing_stops", "preference_screen_photo_settings");
 		}
 
 		/* Set up video resolutions.
@@ -389,9 +373,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			lp.setValue(video_quality_value);
 		}
 		else {
-			Preference pref = findPreference("preference_video_quality");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_video_settings");
-        	pg.removePreference(pref);
+			removePreference("preference_video_quality", "preference_screen_video_settings");
 		}
 
 		final String current_video_quality = bundle.getString("current_video_quality");
@@ -407,18 +389,14 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 		if( MyDebug.LOG )
 			Log.d(TAG, "supports_force_video_4k: " + supports_force_video_4k);
 		if( !supports_force_video_4k || video_quality == null ) {
-			Preference pref = findPreference("preference_force_video_4k");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_category_video_debugging");
-        	pg.removePreference(pref);
+			removePreference("preference_force_video_4k", "preference_category_video_debugging");
 		}
 		
 		final boolean supports_video_stabilization = true;
 		if( MyDebug.LOG )
 			Log.d(TAG, "supports_video_stabilization: " + supports_video_stabilization);
 		if( !supports_video_stabilization ) {
-			Preference pref = findPreference("preference_video_stabilization");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_video_settings");
-        	pg.removePreference(pref);
+			removePreference("preference_video_stabilization", "preference_screen_video_settings");
 		}
 
 		{
@@ -436,23 +414,17 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			Log.d(TAG, "can_disable_shutter_sound: " + can_disable_shutter_sound);
         if( Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN_MR1 || !can_disable_shutter_sound ) {
         	// Camera.enableShutterSound requires JELLY_BEAN_MR1 or greater
-        	Preference pref = findPreference("preference_shutter_sound");
-        	PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_camera_controls_more");
-        	pg.removePreference(pref);
+        	removePreference("preference_shutter_sound", "preference_screen_camera_controls_more");
         }
 
         if( Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT ) {
         	// Some immersive modes require KITKAT - simpler to require Kitkat for any of the menu options
-        	Preference pref = findPreference("preference_immersive_mode");
-        	PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_gui");
-        	pg.removePreference(pref);
+        	removePreference("preference_immersive_mode", "preference_screen_gui");
         }
         
         if( Build.VERSION.SDK_INT < Build.VERSION_CODES.N ) {
         	// the required ExifInterface tags requires Android N or greater
-        	Preference pref = findPreference("preference_category_exif_tags");
-        	PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_photo_settings");
-        	pg.removePreference(pref);
+        	removePreference("preference_category_exif_tags", "preference_screen_photo_settings");
         }
         else {
 			setSummary("preference_exif_artist");
@@ -471,29 +443,17 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			Log.d(TAG, "supports_photo_video_recording: " + supports_photo_video_recording);
 
         if( !using_android_l ) {
-        	Preference pref = findPreference("preference_show_iso");
-        	PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_gui");
-        	pg.removePreference(pref);
+        	removePreference("preference_show_iso", "preference_screen_gui");
         }
 
         if( !using_android_l ) {
-        	Preference pref = findPreference("preference_camera2_fake_flash");
-        	PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_category_photo_debugging");
-        	pg.removePreference(pref);
-
-			pref = findPreference("preference_camera2_fast_burst");
-			pg = (PreferenceGroup)this.findPreference("preference_category_photo_debugging");
-			pg.removePreference(pref);
-
-			pref = findPreference("preference_camera2_photo_video_recording");
-			pg = (PreferenceGroup)this.findPreference("preference_category_photo_debugging");
-			pg.removePreference(pref);
+        	removePreference("preference_camera2_fake_flash", "preference_category_photo_debugging");
+			removePreference("preference_camera2_fast_burst", "preference_category_photo_debugging");
+			removePreference("preference_camera2_photo_video_recording", "preference_category_photo_debugging");
         }
         else {
         	if( !supports_photo_video_recording ) {
-				Preference pref = findPreference("preference_camera2_photo_video_recording");
-				PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_category_photo_debugging");
-				pg.removePreference(pref);
+				removePreference("preference_camera2_photo_video_recording", "preference_category_photo_debugging");
 			}
 		}
 
@@ -504,20 +464,21 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			Log.d(TAG, "supports_tonemap_curve: " + supports_tonemap_curve);
 		}
         if( !supports_tonemap_curve ) {
-        	Preference pref = findPreference("preference_video_log");
-			PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_video_settings");
-        	pg.removePreference(pref);
+        	removePreference("preference_video_log", "preference_screen_video_settings");
 		}
 
 		{
 			// remove preference_category_photo_debugging category if empty (which will be the case for old api)
         	PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_category_photo_debugging");
-			if( MyDebug.LOG )
-				Log.d(TAG, "preference_category_photo_debugging children: " + pg.getPreferenceCount());
-        	if( pg.getPreferenceCount() == 0 ) {
-        		// pg.getParent() requires API level 26
-	        	PreferenceGroup parent = (PreferenceGroup)this.findPreference("preference_screen_photo_settings");
-        		parent.removePreference(pg);
+			if( pg != null ) {
+				if( MyDebug.LOG )
+					Log.d(TAG, "preference_category_photo_debugging children: " + pg.getPreferenceCount());
+				if( pg.getPreferenceCount() == 0 ) {
+					// pg.getParent() requires API level 26
+					PreferenceGroup parent = (PreferenceGroup)this.findPreference("preference_screen_photo_settings");
+					if( parent != null )
+						parent.removePreference(pg);
+				}
 			}
 		}
 
@@ -540,9 +501,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
             });
         }
         else {
-        	Preference pref = findPreference("preference_use_camera2");
-        	PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_category_online");
-        	pg.removePreference(pref);
+        	removePreference("preference_use_camera2", "preference_category_online");
         }
         
         {
@@ -623,9 +582,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
         }
 
         if( Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP ) {
-        	Preference pref = findPreference("preference_using_saf");
-        	PreferenceGroup pg = (PreferenceGroup)this.findPreference("preference_screen_camera_controls_more");
-        	pg.removePreference(pref);
+        	removePreference("preference_using_saf", "preference_screen_camera_controls_more");
         }
         else {
             final Preference pref = findPreference("preference_using_saf");
@@ -767,14 +724,14 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 	                			Log.d(TAG, "NameNotFoundException exception trying to get version number");
 							e.printStackTrace();
 						}
-                        about_string.append("Open Camera v");
+                        about_string.append("IRIS v");
                         about_string.append(version);
                         about_string.append("\nCode: ");
                         about_string.append(version_code);
                         about_string.append("\n(c) 2013-2018 Mark Harman");
                         about_string.append("\nReleased under the ");
                         about_string.append(gpl_link);
-                        about_string.append(" (Open Camera also uses additional third party files, see " + online_help_link + " for full licences and attributions.)");
+                        about_string.append(" (IRIS is based on Open Camera and uses additional third party files, see " + online_help_link + " for full licences and attributions.)");
                         about_string.append("\nPackage: ");
                         about_string.append(MyPreferenceFragment.this.getActivity().getPackageName());
                         about_string.append("\nAndroid API version: ");
@@ -1086,7 +1043,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
                         		if( MyDebug.LOG )
                         			Log.d(TAG, "user clicked copy to clipboard");
 							 	ClipboardManager clipboard = (ClipboardManager) getActivity().getSystemService(Activity.CLIPBOARD_SERVICE); 
-							 	ClipData clip = ClipData.newPlainText("OpenCamera About", about_string);
+							 	ClipData clip = ClipData.newPlainText("IRIS About", about_string);
 							 	clipboard.setPrimaryClip(clip);
                             }
                         });
@@ -1121,7 +1078,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			        	alertDialog.setIcon(android.R.drawable.ic_dialog_alert);
 			        	alertDialog.setTitle(R.string.preference_reset);
 			        	alertDialog.setMessage(R.string.preference_reset_question);
-			        	alertDialog.setPositiveButton(android.R.string.yes, new DialogInterface.OnClickListener() {
+			        	alertDialog.setPositiveButton(R.string.reset_settings_confirm, new DialogInterface.OnClickListener() {
 			        		@Override
 					        public void onClick(DialogInterface dialog, int which) {
 		                		if( MyDebug.LOG )
@@ -1147,7 +1104,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 		                		restartOpenCamera();
 					        }
 			        	});
-			        	alertDialog.setNegativeButton(android.R.string.no, null);
+			        	alertDialog.setNegativeButton(R.string.cancel, null);
 						final AlertDialog alert = alertDialog.create();
 						// AlertDialog.Builder.setOnDismissListener() requires API level 17, so do it this way instead
 						alert.setOnDismissListener(new DialogInterface.OnDismissListener() {
@@ -1205,26 +1162,45 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 					Log.d(TAG, value);
 				}
 			}
-			ListPreference lp = (ListPreference)findPreference(preference_key);
-			lp.setEntries(entries);
-			lp.setEntryValues(values);
-			SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this.getActivity());
-			String value = sharedPreferences.getString(preference_key, default_value);
-			if( MyDebug.LOG )
-				Log.d(TAG, "    value: " + Arrays.toString(values));
-			lp.setValue(value);
+			Preference found = findPreference(preference_key);
+			if( found instanceof ListPreference ) {
+				ListPreference lp = (ListPreference) found;
+				lp.setEntries(entries);
+				lp.setEntryValues(values);
+				SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this.getActivity());
+				String value = sharedPreferences.getString(preference_key, default_value);
+				if( MyDebug.LOG )
+					Log.d(TAG, "    value: " + Arrays.toString(values));
+				lp.setValue(value);
+			}
 		}
 		else {
 			if( MyDebug.LOG )
 				Log.d(TAG, "remove preference " + preference_key + " from category " + preference_category_key);
-			Preference pref = findPreference(preference_key);
-        	PreferenceGroup pg = (PreferenceGroup)this.findPreference(preference_category_key);
-        	pg.removePreference(pref);
+			removePreference(preference_key, preference_category_key);
+		}
+	}
+
+	/** IRIS hardening: removes a preference only when both the row and its group exist. */
+	private void removePreference(String preference_key, String preference_category_key) {
+		Preference pref = findPreference(preference_key);
+		PreferenceGroup pg = (PreferenceGroup)this.findPreference(preference_category_key);
+		if( pref != null && pg != null ) {
+			pg.removePreference(pref);
 		}
 	}
 	
 	public void onResume() {
 		super.onResume();
+		// IRIS: settings rows sit on the base colour with hairline dividers instead of the platform frame
+		View settingsView = getView();
+		ListView listView = settingsView != null ? (ListView) settingsView.findViewById(android.R.id.list) : null;
+		if( listView != null ) {
+			final float scale = getResources().getDisplayMetrics().density;
+			listView.setDivider(new ColorDrawable(getResources().getColor(R.color.iris_hairline)));
+			listView.setDividerHeight(Math.max(1, (int) (1 * scale + 0.5f)));
+			listView.setClipToPadding(false);
+		}
 		// prevent fragment being transparent
 		// note, setting color here only seems to affect the "main" preference fragment screen, and not sub-screens
 		// note, on Galaxy Nexus Android 4.3 this sets to black rather than the dark grey that the background theme should be (and what the sub-screens use); works okay on Nexus 7 Android 5
@@ -1239,7 +1215,10 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 			int b = (backgroundColor >> 0) & 0xFF;
 			Log.d(TAG, "backgroundColor: " + r + " , " + g + " , " + b);
 		}*/
-		getView().setBackgroundColor(backgroundColor);
+		View rootView = getView();
+		if( rootView != null ) {
+			rootView.setBackgroundColor(backgroundColor);
+		}
 		array.recycle();
 
 		SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this.getActivity());
@@ -1248,6 +1227,9 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 
 	public void onPause() {
 		super.onPause();
+		// IRIS: unregister so returning to Settings does not stack duplicate listeners
+		SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this.getActivity());
+		sharedPreferences.unregisterOnSharedPreferenceChangeListener(this);
 	}
 
     @Override
@@ -1283,7 +1265,7 @@ public class MyPreferenceFragment extends PreferenceFragment implements OnShared
 	    Preference pref = findPreference(key);
 	    if( pref instanceof TwoStatePreference ) {
 	    	TwoStatePreference twoStatePref = (TwoStatePreference)pref;
-	    	twoStatePref.setChecked(prefs.getBoolean(key, true));
+	    	twoStatePref.setChecked(prefs.getBoolean(key, twoStatePref.isChecked()));
 	    }
 	    else if( pref instanceof  ListPreference ) {
 	    	ListPreference listPref = (ListPreference)pref;

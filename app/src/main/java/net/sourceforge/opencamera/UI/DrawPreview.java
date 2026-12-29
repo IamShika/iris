@@ -151,6 +151,7 @@ public class DrawPreview {
 	private boolean iris_prev_live;
 	private long capture_flash_start_ms = -1;
 	private boolean capture_prev_active;
+	private boolean iris_animations_enabled = true;
 	private String hud_aux_string;
 	private long last_hud_aux_time;
 	private final RectF iris_rect = new RectF();
@@ -189,6 +190,7 @@ public class DrawPreview {
 		this.main_activity = main_activity;
 		this.sharedPreferences = PreferenceManager.getDefaultSharedPreferences(main_activity);
 		this.applicationInterface = applicationInterface;
+		this.iris_animations_enabled = IrisMotion.animationsEnabled(main_activity);
 		// n.b., don't call updateSettings() here, as it may rely on things that aren't yet initialise (e.g., the preview)
 		// see testHDRRestart
 
@@ -410,6 +412,8 @@ public class DrawPreview {
 	public void updateSettings() {
 		if( MyDebug.LOG )
 			Log.d(TAG, "updateSettings");
+
+		iris_animations_enabled = IrisMotion.animationsEnabled(main_activity);
 
 		photoMode = applicationInterface.getPhotoMode();
 		if( MyDebug.LOG )
@@ -996,7 +1000,7 @@ public class DrawPreview {
 					if( wb > 0 ) {
 						sb.append("WB ").append(wb).append("K");
 					}
-					if( preview.supportsZoom() ) {
+					if( preview.supportsZoom() && preview.getZoomRatio() > 1.0f + 1.0e-5f ) {
 						if( sb.length() > 0 )
 							sb.append("  ");
 						sb.append("ZM ").append(String.format(Locale.US, "%.1f", preview.getZoomRatio())).append("X");
@@ -1552,7 +1556,7 @@ public class DrawPreview {
 		long total_s = video_time / 1000;
 		int frames = (int) ((video_time % 1000) * 30 / 1000);
 		String timecode = String.format(Locale.US, "%02d:%02d:%02d:%02d", total_s / 3600, (total_s / 60) % 60, total_s % 60, frames);
-		final boolean lamp_on = !paused || ((int) (time_ms / 500)) % 2 == 0;
+		final boolean lamp_on = !paused || !iris_animations_enabled || ((int) (time_ms / 500)) % 2 == 0;
 
 		p.setTypeface(Typeface.MONOSPACE);
 		p.setStyle(Paint.Style.FILL);
@@ -1804,7 +1808,7 @@ public class DrawPreview {
 		p.setStrokeCap(Paint.Cap.BUTT);
 		if( recording ) {
 			// red frame that breathes while recording
-			float breathe = 0.5f + 0.5f * (float) Math.sin(time_ms / 260.0);
+			float breathe = iris_animations_enabled ? 0.5f + 0.5f * (float) Math.sin(time_ms / 260.0) : 0.6f;
 			p.setColor(Color.argb((int) (130 + 90 * breathe), 232, 64, 42)); // iris_record
 		}
 		else {
@@ -1832,6 +1836,11 @@ public class DrawPreview {
 	 */
 	private void drawIrisReveal(Canvas canvas, long time_ms, Preview preview, CameraController camera_controller) {
 		boolean live = camera_controller != null && !preview.isPreviewPaused() && !camera_controller.shouldCoverPreview();
+		if( !iris_animations_enabled ) {
+			iris_prev_live = live;
+			iris_reveal_start_ms = -1;
+			return;
+		}
 		if( live && !iris_prev_live ) {
 			iris_reveal_start_ms = time_ms;
 		}
@@ -1889,6 +1898,11 @@ public class DrawPreview {
 
 	/** IRIS overdrive: a short white flash over the viewfinder when a photo capture starts. */
 	private void drawCaptureFlash(Canvas canvas, long time_ms, Preview preview, CameraController camera_controller) {
+		if( !iris_animations_enabled ) {
+			capture_flash_start_ms = -1;
+			capture_prev_active = camera_controller != null && taking_picture && !preview.isVideo();
+			return;
+		}
 		boolean active = camera_controller != null && taking_picture && !preview.isVideo();
 		if( active && !capture_prev_active ) {
 			capture_flash_start_ms = time_ms;

@@ -45,15 +45,16 @@ One authored family, 24 dp grid, 2 dp stroke, round caps and joins, white; fille
 
 Mechanical, short, and only on state change: 120 ms decelerate for press, 180 ms for panel reveal, crossfade for mode change. No bounce, no spring, no entrance animation on every control. Respect the system animation setting.
 
-The shutter is the one authored kinetic moment. It is a six-blade iris: blades close in 90 ms on press, snap open with a 280 ms amber ripple on release, and breathe red at 700 ms while recording video. When the first live preview frame arrives, six dark aperture blades rotate open across the viewfinder in 640 ms and uncover the image. Photo capture flashes a 200 ms white frame and outlines the capture in amber.
+The shutter is the one authored kinetic moment. It is a six-blade iris: blades close in 90 ms on press, snap open with a 280 ms amber ripple on release, and breathe red at 700 ms while recording video. When the first live preview frame arrives, six dark aperture blades rotate open across the viewfinder in 640 ms and uncover the image. Photo capture flashes a 200 ms white frame and outlines the capture in amber. All of this motion reads the system animator scale: when animations are off, the shutter, reveal, flash, recording breath and blinking lamp cut straight to their end state.
 
 ## Layout
 
 - Viewfinder is the ground; controls live in the corners and the bottom edge, inside the safe area, and never overlap the shutter column.
 - The capture column is centred on the short edge: shutter, mode switch below, camera flip above.
-- The top-right controls share one plate that runs flush to the top and right edges: segments butt together, so they read as a single machined strip rather than five floating buttons. The gallery segment is icon-only, never a photo thumbnail.
+- The top-right controls share one plate that sits 8 dp inside the top and right edges, plus the display cutout safe inset, so rounded corners and punch-holes never cover a button: segments butt together, so they read as a single machined strip rather than five floating buttons. The gallery segment is icon-only, never a photo thumbnail.
 - The viewfinder carries four hairline corner marks at 8 dp inset: the image area reads as a monitor frame. The marks turn breathing red while recording.
-- Exposure telemetry is a monospace readout: ISO and shutter in `iris_text`, amber while exposure is held manual, dimmed while AE meters; a second dim line carries white balance in Kelvin and zoom. While recording, a dark chip with a blinking red lamp shows a `HH:MM:SS:FF` timecode.
+- Exposure telemetry is a monospace readout: ISO and shutter in `iris_text`, amber while exposure is held manual, dimmed while AE meters; a second dim line carries white balance in Kelvin and zoom above 1.0x only, and the line disappears when it has nothing to say. While recording, a dark chip with a blinking red lamp shows a `HH:MM:SS:FF` timecode.
+- Settings is a machined list on `iris_base`: a large screen title at the top, uppercase category headings in `iris_text_dim` with a hairline rule below, one hairline divider between rows, and the current value in each row's summary. Copy is sentence case and names the outcome ("Show quick messages", "Control placement", "On-screen display").
 - Every touch target ≥48 dp; icon-only controls carry content descriptions.
 
 ## Bans in this world

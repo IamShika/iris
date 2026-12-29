@@ -15,9 +15,11 @@ import android.media.AudioManager;
 import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
+import android.view.DisplayCutout;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.OrientationEventListener;
+import android.view.WindowInsets;
 import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
@@ -257,6 +259,8 @@ public class MainUI {
 			layoutParams.addRule(right_of, 0);
 			view.setLayoutParams(layoutParams);
 			setViewRotation(view, ui_rotation);
+
+			applyControlPlateInsets(!ui_placement_right);
 	
 			/*view = main_activity.findViewById(R.id.switch_video);
 			layoutParams = (RelativeLayout.LayoutParams)view.getLayoutParams();
@@ -540,20 +544,52 @@ public class MainUI {
 		if( shutter_drawable == null && view != null ) {
 			shutter_drawable = new IrisApertureDrawable(main_activity);
 			view.setImageDrawable(shutter_drawable);
-			view.setOnTouchListener(new View.OnTouchListener() {
-				@SuppressWarnings("ClickableViewAccessibility")
+			// IRIS: snap on click, not just touch-up, so TalkBack and switch access also animate
+			// the shutter and still run the same photo/video action as before.
+			view.setOnClickListener(new View.OnClickListener() {
 				@Override
-				public boolean onTouch(View v, MotionEvent event) {
-					int action = event.getActionMasked();
-					if( shutter_drawable != null && action == MotionEvent.ACTION_UP ) {
+				public void onClick(View v) {
+					if( shutter_drawable != null ) {
 						shutter_drawable.snap();
 					}
-					return false; // let the button handle press state and click as usual
+					if( main_activity != null ) {
+						main_activity.clickedTakePhoto(v);
+					}
 				}
 			});
 			shutter_drawable.playIntro();
 		}
 		return shutter_drawable;
+	}
+
+	/** IRIS: keeps the top control plate off rounded corners and display cutouts.
+	 *  The plate sits on the right and on the top edge, or the bottom edge in left-handed layout.
+	 */
+	private void applyControlPlateInsets(boolean at_bottom) {
+		final float scale = main_activity.getResources().getDisplayMetrics().density;
+		int inset_v = (int) (8 * scale + 0.5f);
+		int inset_h = (int) (8 * scale + 0.5f);
+		if( Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ) {
+			View root = main_activity.findViewById(android.R.id.content);
+			WindowInsets insets = root != null ? root.getRootWindowInsets() : null;
+			if( insets != null && insets.getDisplayCutout() != null ) {
+				DisplayCutout cutout = insets.getDisplayCutout();
+				inset_v = Math.max(inset_v, at_bottom ? cutout.getSafeInsetBottom() : cutout.getSafeInsetTop());
+				inset_h = Math.max(inset_h, cutout.getSafeInsetRight());
+			}
+		}
+		int [] ids = { R.id.gallery, R.id.settings, R.id.popup, R.id.exposure_lock, R.id.exposure };
+		for(int id : ids) {
+			View view = main_activity.findViewById(id);
+			if( view == null )
+				continue;
+			RelativeLayout.LayoutParams lp = (RelativeLayout.LayoutParams) view.getLayoutParams();
+			lp.topMargin = at_bottom ? 0 : inset_v;
+			lp.bottomMargin = at_bottom ? inset_v : 0;
+			lp.leftMargin = 0;
+			lp.rightMargin = (id == R.id.gallery) ? inset_h : 0;
+			view.setLayoutParams(lp);
+		}
 	}
 
 	/** IRIS: called when video recording starts or stops from outside setTakePhotoIcon(). */

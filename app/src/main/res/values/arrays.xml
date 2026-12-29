@@ -130,8 +130,8 @@
         <item>7200</item>
     </string-array>
     <string-array name="preference_preview_size_entries">
-        <item>Maximise preview size</item>
-        <item>Match photo size (WYSIWYG)</item>
+        <item>Largest preview</item>
+        <item>Match photo framing (what you see is what you get)</item>
     </string-array>
     <string-array name="preference_preview_size_values">
         <item>preference_preview_size_display</item>
@@ -174,8 +174,8 @@
         <item>180</item>
     </string-array>
     <string-array name="preference_ui_placement_entries">
-        <item>Left-handed user interface</item>
-        <item>Right-handed user interface</item>
+        <item>Left-handed layout</item>
+        <item>Right-handed layout</item>
     </string-array>
     <string-array name="preference_ui_placement_values">
         <item>ui_left</item>
@@ -183,8 +183,8 @@
     </string-array>
     <string-array name="preference_immersive_mode_entries">
         <item>Off</item>
-        <item>Only hide on-screen virtual navigation buttons</item>
-        <item>Hide GUI</item>
+        <item>Hide navigation bar</item>
+        <item>Hide controls</item>
         <item>Hide everything</item>
     </string-array>
     <string-array name="preference_immersive_mode_values">

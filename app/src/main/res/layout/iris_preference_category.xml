@@ -1,15 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- IRIS settings section heading: uppercase, dim, tracked out, hairline rule below -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- IRIS settings section heading: uppercase, dim, tracked out, hairline rule below.
+     The TextView carries @android:id/title because PreferenceCategory binds its title by that id. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
-    android:paddingTop="24dp"
-    android:paddingBottom="6dp"
-    android:textColor="@color/iris_text_dim"
-    android:textSize="11sp"
-    android:textStyle="bold"
-    android:textAllCaps="true"
-    android:letterSpacing="0.12"
-    android:fontFamily="sans-serif-medium" />
+    android:paddingTop="28dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@android:id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/iris_text_dim"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textAllCaps="true"
+        android:letterSpacing="0.12"
+        android:fontFamily="sans-serif-medium" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="10dp"
+        android:background="@color/iris_hairline" />
+
+</LinearLayout>
