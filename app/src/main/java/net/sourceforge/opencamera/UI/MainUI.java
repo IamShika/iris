@@ -16,6 +16,7 @@ import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.OrientationEventListener;
 import android.view.Surface;
 import android.view.View;
@@ -48,6 +49,7 @@ public class MainUI {
 
     private int current_orientation;
 	private boolean ui_placement_right = true;
+	private IrisApertureDrawable shutter_drawable;
 	private boolean view_rotate_animation;
 
 	private boolean immersive_mode;
@@ -516,7 +518,12 @@ public class MainUI {
 				content_description = R.string.take_photo;
 				switch_video_content_description = R.string.switch_to_video;
 			}
-			view.setImageResource(resource);
+			// IRIS: the shutter is a live, animated aperture rather than a static vector
+			IrisApertureDrawable shutter = ensureShutterDrawable(view);
+			if( shutter != null ) {
+				shutter.setMode( main_activity.getPreview().isVideo() ? IrisApertureDrawable.MODE_VIDEO : IrisApertureDrawable.MODE_PHOTO );
+				shutter.setRecording( main_activity.getPreview().isVideo() && main_activity.getPreview().isVideoRecording() );
+			}
 			view.setContentDescription( main_activity.getResources().getString(content_description) );
 			view.setTag(resource); // for testing
 
@@ -527,6 +534,40 @@ public class MainUI {
 			view.setTag(resource); // for testing
 		}
     }
+
+    /** IRIS: creates the animated aperture shutter once and wires its snap-on-release. */
+	private IrisApertureDrawable ensureShutterDrawable(ImageButton view) {
+		if( shutter_drawable == null && view != null ) {
+			shutter_drawable = new IrisApertureDrawable(main_activity);
+			view.setImageDrawable(shutter_drawable);
+			view.setOnTouchListener(new View.OnTouchListener() {
+				@SuppressWarnings("ClickableViewAccessibility")
+				@Override
+				public boolean onTouch(View v, MotionEvent event) {
+					int action = event.getActionMasked();
+					if( shutter_drawable != null && action == MotionEvent.ACTION_UP ) {
+						shutter_drawable.snap();
+					}
+					return false; // let the button handle press state and click as usual
+				}
+			});
+			shutter_drawable.playIntro();
+		}
+		return shutter_drawable;
+	}
+
+	/** IRIS: called when video recording starts or stops from outside setTakePhotoIcon(). */
+	public void setShutterRecording(final boolean recording) {
+		main_activity.runOnUiThread(new Runnable() {
+			public void run() {
+				ImageButton view = main_activity.findViewById(R.id.take_photo);
+				IrisApertureDrawable shutter = ensureShutterDrawable(view);
+				if( shutter != null ) {
+					shutter.setRecording(recording);
+				}
+			}
+		});
+	}
 
     /** Set content description for switch camera button.
      */

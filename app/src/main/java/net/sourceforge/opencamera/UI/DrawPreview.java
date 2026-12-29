@@ -29,6 +29,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
@@ -138,6 +139,21 @@ public class DrawPreview {
 	private Bitmap time_lapse_bitmap;
 	private final Rect icon_dest = new Rect();
 	private long needs_flash_time = -1; // time when flash symbol comes on (used for fade-in effect)
+
+	// IRIS overdrive: field-monitor overlay state (iris reveal, capture flash, exposure HUD)
+	private final Typeface iris_bold_typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD);
+	private final Path iris_path = new Path();
+	private final float [] iris_ix = new float[6];
+	private final float [] iris_iy = new float[6];
+	private final float [] iris_ox = new float[6];
+	private final float [] iris_oy = new float[6];
+	private long iris_reveal_start_ms = -1;
+	private boolean iris_prev_live;
+	private long capture_flash_start_ms = -1;
+	private boolean capture_prev_active;
+	private String hud_aux_string;
+	private long last_hud_aux_time;
+	private final RectF iris_rect = new RectF();
 
 	private Bitmap last_thumbnail; // thumbnail of last picture taken
 	private volatile boolean thumbnail_anim; // whether we are displaying the thumbnail animation; must be volatile for test project reading the state
@@ -943,19 +959,24 @@ public class DrawPreview {
 					}
 				}
 
-				int text_color = Color.rgb(255, 235, 59); // Yellow 500
+				// IRIS field-monitor readout: tabular monospace, amber only when exposure is held manual
+				int text_color = Color.rgb(243, 245, 248); // iris_text
+				if( camera_controller.isManualISO() ) {
+					text_color = Color.rgb(242, 160, 61); // iris_accent = manual exposure
+				}
 				if( is_scanning ) {
 					// we only change the color if ae scanning is at least a certain time, otherwise we get a lot of flickering of the color
 					if( ae_started_scanning_ms == -1 ) {
 						ae_started_scanning_ms = time_ms;
 					}
 					else if( time_ms - ae_started_scanning_ms > 500 ) {
-						text_color = Color.rgb(244, 67, 54); // Red 500
+						text_color = Color.rgb(152, 162, 174); // iris_text_dim while metering
 					}
 				}
 				else {
 					ae_started_scanning_ms = -1;
 				}
+				p.setTypeface(Typeface.MONOSPACE);
 				// can't cache the bounds rect, as the width may change significantly as the ISO or exposure values change
 				int height = applicationInterface.drawTextWithBackground(canvas, p, iso_exposure_string, text_color, Color.BLACK, location_x, location_y, MyApplicationInterface.Alignment.ALIGNMENT_TOP, ybounds_text, true);
 				height += gap_y;
@@ -967,6 +988,34 @@ public class DrawPreview {
 				else {
 					location_y += height;
 				}
+
+				// second readout line: white balance and zoom, dim so it never competes with ISO/shutter
+				if( hud_aux_string == null || time_ms > last_hud_aux_time + 500 ) {
+					StringBuilder sb = new StringBuilder();
+					int wb = camera_controller.getWhiteBalanceTemperature();
+					if( wb > 0 ) {
+						sb.append("WB ").append(wb).append("K");
+					}
+					if( preview.supportsZoom() ) {
+						if( sb.length() > 0 )
+							sb.append("  ");
+						sb.append("ZM ").append(String.format(Locale.US, "%.1f", preview.getZoomRatio())).append("X");
+					}
+					hud_aux_string = sb.toString();
+					last_hud_aux_time = time_ms;
+				}
+				if( hud_aux_string.length() > 0 ) {
+					p.setTextSize(12 * scale + 0.5f);
+					int aux_height = applicationInterface.drawTextWithBackground(canvas, p, hud_aux_string, Color.rgb(152, 162, 174), Color.BLACK, location_x, location_y, MyApplicationInterface.Alignment.ALIGNMENT_TOP, null, true);
+					if( ui_rotation == 90 ) {
+						location_y -= aux_height;
+					}
+					else {
+						location_y += aux_height;
+					}
+					p.setTextSize(16 * scale + 0.5f);
+				}
+				p.setTypeface(iris_bold_typeface);
 			}
 		}
 
@@ -1370,13 +1419,12 @@ public class DrawPreview {
 			}
 			else if( preview.isVideoRecording() ) {
             	long video_time = preview.getVideoTime();
-            	String time_s = getTimeStringFromSeconds(video_time/1000);
             	/*if( MyDebug.LOG )
-					Log.d(TAG, "video_time: " + video_time + " " + time_s);*/
+					Log.d(TAG, "video_time: " + video_time);*/
     			p.setTextSize(14 * scale + 0.5f); // convert dps to pixels
     			p.setTextAlign(Paint.Align.CENTER);
 				int pixels_offset_y = 3*text_y; // avoid overwriting the zoom, and also allow a bit extra space
-				int color = Color.rgb(244, 67, 54); // Red 500
+				int color = Color.rgb(232, 64, 42); // iris_record
             	if( main_activity.isScreenLocked() ) {
             		// writing in reverse order, bottom to top
             		applicationInterface.drawTextWithBackground(canvas, p, getContext().getResources().getString(R.string.screen_lock_message_2), color, Color.BLACK, canvas.getWidth() / 2, text_base_y - pixels_offset_y);
@@ -1384,9 +1432,7 @@ public class DrawPreview {
             		applicationInterface.drawTextWithBackground(canvas, p, getContext().getResources().getString(R.string.screen_lock_message_1), color, Color.BLACK, canvas.getWidth() / 2, text_base_y - pixels_offset_y);
             		pixels_offset_y += text_y;
             	}
-				if( !preview.isVideoRecordingPaused() || ((int)(time_ms / 500)) % 2 == 0 ) { // if video is paused, then flash the video time
-					applicationInterface.drawTextWithBackground(canvas, p, time_s, color, Color.BLACK, canvas.getWidth() / 2, text_base_y - pixels_offset_y);
-				}
+				drawRecordingChip(canvas, video_time, preview.isVideoRecordingPaused(), time_ms, text_base_y - pixels_offset_y);
 			}
 			else if( taking_picture && capture_started ) {
 				if( camera_controller.isManualISO() ) {
@@ -1499,6 +1545,50 @@ public class DrawPreview {
 		onDrawInfoLines(canvas, top_y, time_ms);
 
 		canvas.restore();
+	}
+
+	/** IRIS overdrive: recording timecode in a dark machined chip, with a blinking red record lamp. */
+	private void drawRecordingChip(Canvas canvas, long video_time, boolean paused, long time_ms, float baseline_y) {
+		long total_s = video_time / 1000;
+		int frames = (int) ((video_time % 1000) * 30 / 1000);
+		String timecode = String.format(Locale.US, "%02d:%02d:%02d:%02d", total_s / 3600, (total_s / 60) % 60, total_s % 60, frames);
+		final boolean lamp_on = !paused || ((int) (time_ms / 500)) % 2 == 0;
+
+		p.setTypeface(Typeface.MONOSPACE);
+		p.setStyle(Paint.Style.FILL);
+		p.setTextSize(16 * scale + 0.5f);
+		p.setTextAlign(Paint.Align.LEFT);
+		final float tw = p.measureText(timecode);
+		final float pad_h = 12 * scale + 0.5f;
+		final float dot_r = 4 * scale + 0.5f;
+		final float gap = 8 * scale + 0.5f;
+		final float content_w = dot_r * 2 + gap + tw;
+		final float left = canvas.getWidth() / 2.0f - content_w / 2.0f - pad_h;
+		final float right = canvas.getWidth() / 2.0f + content_w / 2.0f + pad_h;
+		final float top = baseline_y - (24 * scale + 0.5f);
+		final float bottom = baseline_y + (9 * scale + 0.5f);
+		final float corner = 4 * scale + 0.5f;
+
+		iris_rect.set(left, top, right, bottom);
+		p.setColor(Color.rgb(10, 11, 13)); // iris_base
+		p.setAlpha(215);
+		canvas.drawRoundRect(iris_rect, corner, corner, p);
+		p.setAlpha(255);
+		p.setStyle(Paint.Style.STROKE);
+		p.setStrokeWidth(1.0f * scale + 0.5f);
+		p.setColor(Color.rgb(44, 51, 59)); // iris_hairline
+		canvas.drawRoundRect(iris_rect, corner, corner, p);
+
+		p.setStyle(Paint.Style.FILL);
+		if( lamp_on ) {
+			p.setColor(Color.rgb(232, 64, 42)); // iris_record
+			canvas.drawCircle(left + pad_h + dot_r, (top + bottom) / 2.0f, dot_r, p);
+			p.setColor(Color.rgb(243, 245, 248)); // iris_text
+			canvas.drawText(timecode, left + pad_h + dot_r * 2 + gap, baseline_y, p);
+		}
+
+		p.setTypeface(iris_bold_typeface);
+		p.setTextAlign(Paint.Align.CENTER);
 	}
 
 	private void drawAngleLines(Canvas canvas) {
@@ -1698,7 +1788,7 @@ public class DrawPreview {
 	/** IRIS: corner marks around the image area, so the viewfinder reads as a monitor frame rather than as an
 	 *  untouched camera preview. Hairlines only; no graphics that compete with the image.
 	 */
-	private void drawViewfinderFrame(Canvas canvas) {
+	private void drawViewfinderFrame(Canvas canvas, long time_ms) {
 		final float inset = 8.0f * scale + 0.5f;
 		final float leg = 16.0f * scale + 0.5f;
 		final float left = inset;
@@ -1707,10 +1797,19 @@ public class DrawPreview {
 		final float bottom = canvas.getHeight() - inset;
 		if( right <= left || bottom <= top )
 			return;
+		Preview preview = main_activity.getPreview();
+		boolean recording = preview.isVideoRecording();
 		p.setStyle(Paint.Style.STROKE);
 		p.setStrokeWidth(1.5f * scale + 0.5f);
 		p.setStrokeCap(Paint.Cap.BUTT);
-		p.setColor(Color.argb(120, 243, 245, 248)); // iris_text at low alpha
+		if( recording ) {
+			// red frame that breathes while recording
+			float breathe = 0.5f + 0.5f * (float) Math.sin(time_ms / 260.0);
+			p.setColor(Color.argb((int) (130 + 90 * breathe), 232, 64, 42)); // iris_record
+		}
+		else {
+			p.setColor(Color.argb(150, 243, 245, 248)); // iris_text at low alpha
+		}
 		// top-left
 		canvas.drawLine(left, top, left + leg, top, p);
 		canvas.drawLine(left, top, left, top + leg, p);
@@ -1725,6 +1824,90 @@ public class DrawPreview {
 		canvas.drawLine(right, bottom, right, bottom - leg, p);
 		p.setStyle(Paint.Style.FILL); // reset
 		p.setStrokeCap(Paint.Cap.ROUND);
+	}
+
+	/** IRIS overdrive: when the first real preview frame arrives, six dark aperture blades rotate open
+	 *  from the centre of the viewfinder and reveal the live image. One authored moment on startup or
+	 *  camera reopen; it never blocks the preview, it only covers it for 640 ms.
+	 */
+	private void drawIrisReveal(Canvas canvas, long time_ms, Preview preview, CameraController camera_controller) {
+		boolean live = camera_controller != null && !preview.isPreviewPaused() && !camera_controller.shouldCoverPreview();
+		if( live && !iris_prev_live ) {
+			iris_reveal_start_ms = time_ms;
+		}
+		iris_prev_live = live;
+		if( iris_reveal_start_ms < 0 )
+			return;
+		final long duration = 640L;
+		long dt = time_ms - iris_reveal_start_ms;
+		if( dt < 0 || dt >= duration ) {
+			iris_reveal_start_ms = -1;
+			return;
+		}
+		float t = dt / (float) duration;
+		float e = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t); // ease out cubic
+		float cx = canvas.getWidth() / 2.0f;
+		float cy = canvas.getHeight() / 2.0f;
+		float max_r = (float) Math.hypot(cx, cy) * 1.08f;
+		float inner_r = max_r * e;
+		float outer_r = max_r * 1.35f;
+		float rot = (float) Math.toRadians(-30.0 + 55.0 * (1.0 - e));
+		for(int i=0; i<6; i++) {
+			double angle = rot + i * Math.PI / 3.0;
+			float c = (float) Math.cos(angle);
+			float s = (float) Math.sin(angle);
+			iris_ix[i] = cx + inner_r * c;
+			iris_iy[i] = cy + inner_r * s;
+			iris_ox[i] = cx + outer_r * c;
+			iris_oy[i] = cy + outer_r * s;
+		}
+		p.setStyle(Paint.Style.FILL);
+		p.setColor(Color.rgb(10, 11, 13)); // iris_base
+		for(int i=0; i<6; i++) {
+			int j = (i + 1) % 6;
+			iris_path.reset();
+			iris_path.moveTo(iris_ix[i], iris_iy[i]);
+			iris_path.lineTo(iris_ix[j], iris_iy[j]);
+			iris_path.lineTo(iris_ox[j], iris_oy[j]);
+			iris_path.lineTo(iris_ox[i], iris_oy[i]);
+			iris_path.close();
+			canvas.drawPath(iris_path, p);
+		}
+		p.setStyle(Paint.Style.STROKE);
+		p.setStrokeWidth(1.5f * scale + 0.5f);
+		p.setStrokeCap(Paint.Cap.BUTT);
+		p.setColor(Color.rgb(242, 160, 61)); // iris_accent along the blade edges
+		p.setAlpha((int) (210 * (1.0f - t)));
+		for(int i=0; i<6; i++) {
+			int j = (i + 1) % 6;
+			canvas.drawLine(iris_ix[i], iris_iy[i], iris_ix[j], iris_iy[j], p);
+		}
+		p.setAlpha(255);
+		p.setStyle(Paint.Style.FILL);
+		p.setStrokeCap(Paint.Cap.ROUND);
+	}
+
+	/** IRIS overdrive: a short white flash over the viewfinder when a photo capture starts. */
+	private void drawCaptureFlash(Canvas canvas, long time_ms, Preview preview, CameraController camera_controller) {
+		boolean active = camera_controller != null && taking_picture && !preview.isVideo();
+		if( active && !capture_prev_active ) {
+			capture_flash_start_ms = time_ms;
+		}
+		capture_prev_active = active;
+		if( capture_flash_start_ms < 0 )
+			return;
+		final long duration = 200L;
+		long dt = time_ms - capture_flash_start_ms;
+		if( dt < 0 || dt >= duration ) {
+			capture_flash_start_ms = -1;
+			return;
+		}
+		float f = 1.0f - dt / (float) duration;
+		p.setStyle(Paint.Style.FILL);
+		p.setColor(Color.rgb(243, 245, 248));
+		p.setAlpha((int) (120 * f * f));
+		canvas.drawRect(0.0f, 0.0f, canvas.getWidth(), canvas.getHeight(), p);
+		p.setAlpha(255);
 	}
 
 	private void doThumbnailAnimation(Canvas canvas, long time_ms) {
@@ -1844,11 +2027,11 @@ public class DrawPreview {
 			int size = (int)radius;
 
 			if( preview.isFocusRecentSuccess() )
-				p.setColor(Color.rgb(20, 231, 21)); // Green A400
+				p.setColor(Color.rgb(242, 160, 61)); // iris_accent = focus locked
 			else if( preview.isFocusRecentFailure() )
-				p.setColor(Color.rgb(244, 67, 54)); // Red 500
+				p.setColor(Color.rgb(232, 64, 42)); // iris_record = focus failed
 			else
-				p.setColor(Color.WHITE);
+				p.setColor(Color.rgb(243, 245, 248)); // iris_text while focusing
 			p.setStyle(Paint.Style.STROKE);
 			p.setStrokeWidth(stroke_width);
 			int pos_x;
@@ -1918,7 +2101,7 @@ public class DrawPreview {
 		}
 
 		if( camera_controller != null && taking_picture && !front_screen_flash && take_photo_border_pref ) {
-			p.setColor(Color.WHITE);
+			p.setColor(Color.rgb(242, 160, 61)); // iris_accent capture frame
 			p.setStyle(Paint.Style.STROKE);
 			p.setStrokeWidth(stroke_width);
 			float this_stroke_width = (5.0f * scale + 0.5f); // convert dps to pixels
@@ -1931,7 +2114,7 @@ public class DrawPreview {
 
 		drawCropGuides(canvas);
 
-		drawViewfinderFrame(canvas);
+		drawViewfinderFrame(canvas, time_ms);
 
 		if( last_thumbnail != null && !last_thumbnail_is_video && camera_controller != null && ( show_last_image || ( allow_ghost_last_image && ghost_image_pref.equals("preference_ghost_image_last") ) ) ) {
 			// If changing this code, ensure that pause preview still works when:
@@ -1963,6 +2146,10 @@ public class DrawPreview {
 		drawAngleLines(canvas);
 
 		doFocusAnimation(canvas, time_ms);
+
+		// IRIS overdrive overlays sit on top of the whole viewfinder but below the app's buttons
+		drawIrisReveal(canvas, time_ms, preview, camera_controller);
+		drawCaptureFlash(canvas, time_ms, preview, camera_controller);
 
 		CameraController.Face [] faces_detected = preview.getFacesDetected();
 		if( faces_detected != null ) {
